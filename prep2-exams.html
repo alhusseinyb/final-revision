@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Prep 2 – English 5 Model Exams 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#f0f2f5;color:#1a1a2e;min-height:100vh}
+
+/* ── WELCOME ── */
+#welcome{max-width:780px;margin:0 auto;padding:30px 16px 50px}
+.w-hero{text-align:center;padding:30px 20px 24px}
+.w-flag{font-size:3rem;margin-bottom:10px}
+.w-title{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;color:#1a1a2e}
+.w-sub{color:#64748b;font-size:.9rem;margin-top:8px;line-height:1.7}
+.models-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+@media(max-width:500px){.models-grid{grid-template-columns:1fr}}
+.model-card{background:#fff;border-radius:14px;padding:20px;cursor:pointer;
+  border:2px solid #e2e8f0;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.model-card:hover{border-color:#1a1a2e;transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.mc-num{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;color:#1a1a2e;line-height:1}
+.mc-title{font-family:'Sora',sans-serif;font-size:.9rem;font-weight:800;color:#1a1a2e;margin-top:6px}
+.mc-unit{font-size:.75rem;color:#64748b;font-weight:500;margin-top:3px;line-height:1.5}
+.mc-story{font-size:.73rem;color:#0f766e;font-weight:600;margin-top:4px}
+.mc-btn{display:block;width:100%;margin-top:12px;padding:9px;border-radius:8px;
+  border:none;background:#1a1a2e;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer}
+.info-box{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:20px;
+  border:1px solid #e2e8f0;font-size:.83rem;color:#475569;line-height:1.7}
+.info-box strong{color:#1a1a2e}
+
+/* ── EXAM SCREEN ── */
+#exam-screen{display:none;max-width:780px;margin:0 auto;padding:0 0 60px}
+.exam-header{background:#1a1a2e;color:#fff;padding:20px 24px;margin-bottom:0}
+.eh-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.eh-title{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800}
+.eh-meta{font-size:.8rem;color:#94a3b8;margin-top:4px}
+.eh-marks{text-align:right}
+.eh-marks .big{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:800;color:#fbbf24}
+.eh-marks .sm{font-size:.72rem;color:#94a3b8}
+.exam-body{background:#fff;min-height:calc(100vh - 80px);padding:0 0 30px}
+
+/* Student info */
+.student-bar{background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:14px 24px;
+  display:flex;gap:12px;flex-wrap:wrap}
+.si-field{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:#374151}
+.si-field input{border:none;border-bottom:1.5px solid #94a3b8;outline:none;
+  padding:2px 4px;font-size:.8rem;width:130px;background:transparent;font-family:inherit}
+
+/* Section header */
+.sec-hdr{background:#1a1a2e;color:#fff;padding:12px 24px;margin:0}
+.sec-hdr-inner{display:flex;align-items:center;justify-content:space-between}
+.sec-hdr-title{font-family:'Sora',sans-serif;font-size:1rem;font-weight:800}
+.sec-hdr-marks{font-size:.82rem;color:#fbbf24;font-weight:700}
+
+/* Question blocks */
+.q-section{padding:20px 24px}
+.q-block{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid #f1f5f9}
+.q-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q-label{font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.q-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.q-text{font-size:.92rem;font-weight:600;color:#1a1a2e;line-height:1.55;flex:1}
+.q-marks{font-size:.72rem;font-weight:700;color:#64748b;white-space:nowrap;margin-top:2px;
+  background:#f1f5f9;padding:2px 8px;border-radius:12px;flex-shrink:0}
+.sub-q-text{font-size:.88rem;font-weight:600;color:#374151;margin-bottom:10px;line-height:1.5}
+
+/* Listening text box */
+.listen-box{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:16px 18px;
+  margin-bottom:18px;font-size:.87rem;line-height:1.85;color:#0c4a6e}
+.listen-note{font-size:.74rem;color:#0369a1;font-weight:700;margin-bottom:8px;
+  display:flex;align-items:center;gap:6px}
+
+/* Reading passage */
+.read-box{background:#f8fafc;border:1.5px solid #e2e8f0;border-left:4px solid #1a1a2e;
+  border-radius:10px;padding:16px 18px;margin-bottom:18px;font-size:.86rem;line-height:1.9;color:#374151}
+
+/* MCQ options */
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.opts-grid{grid-template-columns:1fr}}
+.opt-btn{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:9px;
+  border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;
+  font-size:.84rem;font-weight:500;color:#374151;transition:all .15s;
+  user-select:none;text-align:left;line-height:1.4}
+.opt-btn:hover:not(.locked){border-color:#64748b;background:#f8fafc}
+.opt-btn.selected{border-color:#1a1a2e;background:#f1f5f9;font-weight:600;color:#1a1a2e}
+.opt-btn.correct{border-color:#16a34a!important;background:#f0fdf4!important;color:#166534!important}
+.opt-btn.wrong{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important}
+.opt-btn.show-correct{border-color:#16a34a!important;background:#f0fdf4!important;color:#15803d!important;opacity:.8}
+.opt-ltr{width:22px;height:22px;border-radius:5px;background:#f1f5f9;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-size:.7rem;font-weight:800;flex-shrink:0;transition:all .15s}
+.opt-btn.selected .opt-ltr{background:#1a1a2e;color:#fff}
+.opt-btn.correct .opt-ltr{background:#16a34a;color:#fff}
+.opt-btn.wrong .opt-ltr{background:#dc2626;color:#fff}
+.opt-btn.show-correct .opt-ltr{background:#16a34a;color:#fff}
+
+/* True/False */
+.tf-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9}
+.tf-item:last-child{border-bottom:none}
+.tf-text{flex:1;font-size:.86rem;font-weight:500;color:#374151;line-height:1.5;padding-top:2px}
+.tf-btns{display:flex;gap:6px;flex-shrink:0}
+.tf-btn{padding:6px 16px;border-radius:8px;border:1.5px solid #e2e8f0;
+  cursor:pointer;font-weight:700;font-size:.78rem;background:#fff;color:#64748b;transition:all .15s}
+.tf-btn:hover:not(.locked){border-color:#64748b}
+.tf-btn.selected{border-color:#1a1a2e;background:#1a1a2e;color:#fff}
+.tf-btn.correct{border-color:#16a34a!important;background:#16a34a!important;color:#fff!important}
+.tf-btn.wrong{border-color:#dc2626!important;background:#fef2f2!important;color:#dc2626!important}
+.tf-btn.show-correct{border-color:#16a34a!important;background:#f0fdf4!important;color:#16a34a!important;opacity:.8}
+
+/* Word bank Q3 */
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;
+  padding:12px 14px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0}
+.word-chip{padding:5px 14px;border-radius:20px;border:1.5px solid #94a3b8;
+  background:#fff;cursor:pointer;font-weight:700;font-size:.82rem;color:#374151;
+  transition:all .2s;user-select:none}
+.word-chip:hover:not(.used){border-color:#1a1a2e;background:#f1f5f9}
+.word-chip.used{opacity:.35;cursor:default;text-decoration:line-through}
+.q3-text{font-size:.88rem;line-height:2.2;color:#374151}
+.blank-select{
+  display:inline-block;border:none;border-bottom:2px solid #1a1a2e;
+  min-width:100px;padding:1px 4px;font-size:.86rem;font-weight:600;
+  background:transparent;outline:none;cursor:pointer;font-family:inherit;color:#1a1a2e;
+  text-align:center;margin:0 3px;
+}
+.blank-select.filled{background:#e0f2fe;border-radius:4px;border-color:#0284c7}
+.blank-select.correct-fill{background:#f0fdf4;border-color:#16a34a;color:#166534}
+.blank-select.wrong-fill{background:#fef2f2;border-color:#dc2626;color:#991b1b}
+
+/* Open-ended */
+.open-q{margin-bottom:16px}
+.open-label{font-size:.78rem;font-weight:700;color:#64748b;margin-bottom:6px;
+  display:flex;align-items:center;justify-content:space-between}
+.open-label .skill-tag{background:#e0f2fe;color:#0369a1;padding:2px 8px;
+  border-radius:10px;font-size:.7rem;font-weight:700}
+.open-ta{width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid #e2e8f0;
+  font-family:inherit;font-size:.84rem;resize:vertical;min-height:60px;
+  outline:none;color:#374151;transition:border-color .15s;line-height:1.6}
+.open-ta:focus{border-color:#1a1a2e}
+.model-ans-box{display:none;margin-top:8px;padding:12px 14px;
+  background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:8px;
+  font-size:.84rem;color:#166534;line-height:1.7}
+.model-ans-box.show{display:block}
+.model-ans-box strong{color:#14532d;font-size:.75rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:5px}
+.reveal-btn{margin-top:6px;padding:5px 14px;border-radius:6px;
+  border:1.5px solid #16a34a;background:#fff;color:#16a34a;
+  font-size:.75rem;font-weight:700;cursor:pointer;transition:all .15s}
+.reveal-btn:hover{background:#f0fdf4}
+.marks-input{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.mi-label{font-size:.74rem;color:#64748b;font-weight:600}
+.mi-btn{padding:4px 12px;border-radius:6px;border:1.5px solid #e2e8f0;
+  background:#fff;font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s;color:#374151}
+.mi-btn:hover{border-color:#1a1a2e}
+.mi-btn.active{border-color:#1a1a2e;background:#1a1a2e;color:#fff}
+
+/* Q6 Rewrite */
+.rw-item{margin-bottom:14px;padding:12px 14px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0}
+.rw-original{font-size:.84rem;color:#374151;margin-bottom:6px;line-height:1.5}
+.rw-bracket{font-size:.8rem;font-weight:700;color:#0f766e;margin-bottom:6px}
+.rw-input{width:100%;padding:8px 10px;border-radius:6px;border:1.5px solid #e2e8f0;
+  font-family:inherit;font-size:.84rem;outline:none;color:#1a1a2e}
+.rw-input:focus{border-color:#1a1a2e}
+.rw-ans{display:none;margin-top:6px;padding:8px 10px;background:#f0fdf4;
+  border-radius:6px;font-size:.84rem;color:#166534;line-height:1.5}
+.rw-ans.show{display:block}
+.rw-ans strong{font-size:.72rem;font-weight:800;color:#14532d;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* Q7 Dialog */
+.dialog-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:14px}
+.dialog-context{font-size:.78rem;color:#64748b;font-style:italic;margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+.d-line{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.d-speaker{font-weight:700;font-size:.8rem;min-width:65px;flex-shrink:0;
+  padding:3px 0;color:#1a1a2e}
+.d-content{flex:1;font-size:.84rem;color:#374151;line-height:1.55}
+.d-blank-input{width:100%;padding:6px 10px;border-radius:6px;
+  border:1.5px dashed #94a3b8;font-family:inherit;font-size:.84rem;
+  outline:none;color:#1a1a2e;background:#fff;transition:border-color .15s}
+.d-blank-input:focus{border-color:#1a1a2e;border-style:solid}
+.d-inline-blank{display:inline-block;border:none;border-bottom:2px dashed #94a3b8;
+  min-width:80px;padding:0 4px;font-size:.84rem;font-family:inherit;
+  outline:none;color:#1a1a2e;background:transparent;vertical-align:bottom}
+.d-inline-blank:focus{border-bottom-color:#1a1a2e}
+.d-ans-reveal{display:none;margin-top:6px;font-size:.8rem;color:#166534;
+  background:#f0fdf4;padding:6px 10px;border-radius:6px}
+.d-ans-reveal.show{display:block}
+
+/* Q8 Essay */
+.essay-box{background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;padding:16px}
+.word-counter{text-align:right;font-size:.74rem;color:#64748b;font-weight:600;margin-top:5px}
+.word-counter.ok{color:#16a34a}
+.word-counter.low{color:#dc2626}
+.rubric{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:440px){.rubric{grid-template-columns:1fr}}
+.rubric-item{padding:8px 12px;background:#fff;border-radius:8px;border:1px solid #e2e8f0;
+  font-size:.78rem;font-weight:600;color:#374151}
+.rubric-item span{font-family:'Sora',sans-serif;font-weight:800;color:#1a1a2e;margin-right:4px}
+
+/* Section divider */
+.section-divider{height:4px;background:linear-gradient(90deg,#1a1a2e,#374151,#f1f5f9);margin:0}
+
+/* Submit / Check */
+.submit-bar{padding:20px 24px;background:#f8fafc;border-top:2px solid #e2e8f0;
+  text-align:center}
+.submit-btn{padding:14px 48px;background:#1a1a2e;color:#fff;border:none;
+  border-radius:12px;font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(26,29,46,.25)}
+.submit-btn:hover{background:#0f1120;transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,29,46,.35)}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* Results panel */
+#results-panel{display:none;background:#fff;padding:24px;margin:16px 0;border-top:4px solid #1a1a2e}
+.score-summary{text-align:center;padding:20px;background:#f8fafc;border-radius:12px;margin-bottom:20px;border:2px solid #1a1a2e}
+.ss-big{font-family:'Sora',sans-serif;font-size:3.5rem;font-weight:800;color:#1a1a2e;line-height:1}
+.ss-of{font-size:1rem;color:#64748b;font-weight:600;margin-top:4px}
+.ss-auto{font-size:.82rem;color:#64748b;margin-top:8px}
+.ss-grade{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800;margin-top:10px;color:#1a1a2e}
+.ss-stars{font-size:1.6rem;margin-top:6px}
+.score-breakdown{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:20px}
+.sb-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center}
+.sb-item .num{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;color:#1a1a2e}
+.sb-item .lbl{font-size:.72rem;color:#64748b;font-weight:600;margin-top:3px}
+.results-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.r-btn{padding:12px 28px;border-radius:10px;border:none;font-family:'Sora',sans-serif;
+  font-size:.9rem;font-weight:800;cursor:pointer;transition:all .2s}
+.r-btn:hover{transform:translateY(-2px)}
+.r-btn-retry{background:#f1f5f9;color:#1a1a2e;border:2px solid #e2e8f0}
+.r-btn-new{background:#1a1a2e;color:#fff}
+.r-btn-celebrate{background:#fbbf24;color:#1a1a2e}
+
+/* Self-score total tracker */
+.self-score-bar{position:sticky;bottom:0;background:#1a1a2e;color:#fff;
+  padding:10px 24px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;z-index:50;flex-wrap:wrap;display:none}
+.ssb-label{font-size:.82rem;color:#94a3b8;font-weight:600}
+.ssb-score{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:#fbbf24}
+
+/* Back button */
+.back-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;
+  background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;
+  font-size:.8rem;font-weight:700;cursor:pointer;color:#1a1a2e;transition:all .15s;margin:16px 24px 0}
+.back-btn:hover{border-color:#1a1a2e}
+
+/* Highlight passed answer section after submit */
+.answered-ok{background:#f0fdf4!important;border-color:#bbf7d0!important}
+.answered-fill{border-color:#1a1a2e!important}
+
+/* Footer */
+footer{background:#1a1a2e;padding:22px 24px;text-align:center;color:#64748b;margin-top:0}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
+.fl{display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;
+  text-decoration:none;font-size:.78rem;font-weight:700;transition:opacity .2s}
+.fl:hover{opacity:.85}
+.fl-ac{background:#fff;color:#1a1a2e}
+.fl-fb{background:#1877f2;color:#fff}
+.fl-wa{background:#25d366;color:#fff}
+.f-txt{font-size:.75rem;line-height:1.7;color:#475569}
+.f-txt strong{color:#fbbf24}
+
+/* Confetti */
+#cnv{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+</style>
+</head>
+<body>
+<canvas id="cnv"></canvas>
+
+<!-- ══════════ WELCOME SCREEN ══════════ -->
+<div id="welcome">
+  <div class="w-hero">
+    <div class="w-flag">📝</div>
+    <div class="w-title">5 Model Exams – Prep 2 English</div>
+    <div class="w-sub">Term 2 · Academic Year 2025–2026 · 30 Marks · 2 Hours<br>
+    Each model follows the official exam specifications exactly.</div>
+  </div>
+
+  <div class="info-box">
+    <strong>📋 Exam Structure:</strong> A) Listening (5 marks) · B) Reading (15 marks) · C) Writing (10 marks)<br>
+    <strong>✅ Interactive features:</strong> Auto-scoring for MCQ & True/False · Model answers for all open-ended questions · Self-marking system for full score
+  </div>
+
+  <div class="models-grid" id="models-grid"></div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://alhusseinyb.github.io/academy/index.html" target="_blank" class="fl fl-ac">🎓 Al-Husseiny Academy</a>
+      <a href="https://www.facebook.com/share/1GibuBdQaG/" target="_blank" class="fl fl-fb">Facebook</a>
+      <a href="https://wa.me/201003124783" target="_blank" class="fl fl-wa">WhatsApp</a>
+    </div>
+    <div class="f-txt">🎁 <strong>A gift from Al-Husseiny Academy</strong> · English Prep 2 – Term 2 · 2025–2026</div>
+  </footer>
+</div>
+
+<!-- ══════════ EXAM SCREEN ══════════ -->
+<div id="exam-screen">
+  <div class="exam-header">
+    <div class="eh-top">
+      <div>
+        <div class="eh-title" id="eh-title">Model Exam 1</div>
+        <div class="eh-meta" id="eh-meta">Unit 7 · The Jungle Book Ch.1</div>
+      </div>
+      <div class="eh-marks">
+        <div class="big">30</div>
+        <div class="sm">Marks · 2 Hours</div>
+      </div>
+    </div>
+  </div>
+  <div class="exam-body">
+    <div class="student-bar">
+      <div class="si-field">Name: <input type="text" placeholder="Your name..."></div>
+      <div class="si-field">Class: <input type="text" placeholder="Class..."></div>
+      <div class="si-field">Date: <input type="text" placeholder="Date..."></div>
+    </div>
+    <div id="exam-content"></div>
+    <div class="submit-bar">
+      <button class="submit-btn" id="submit-btn" onclick="submitExam()">✅ Submit &amp; Check Answers</button>
+    </div>
+    <div id="results-panel"></div>
+  </div>
+  <footer>
+    <div class="footer-links">
+      <a href="https://alhusseinyb.github.io/academy/index.html" target="_blank" class="fl fl-ac">🎓 Al-Husseiny Academy</a>
+      <a href="https://www.facebook.com/share/1GibuBdQaG/" target="_blank" class="fl fl-fb">Facebook</a>
+      <a href="https://wa.me/201003124783" target="_blank" class="fl fl-wa">WhatsApp</a>
+    </div>
+    <div class="f-txt">🎁 <strong>A gift from Al-Husseiny Academy</strong></div>
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  EXAM DATA — 5 COMPLETE MODELS
+// ═══════════════════════════════════════════════
+const MODELS = [
+
+/* ════════════════════════════════════
+   MODEL 1 — School Life + Jungle Book Ch.1
+════════════════════════════════════ */
+{
+id:1, name:"Model Exam 1",
+unit:"Unit 7: My School Life",
+story:"The Jungle Book – Chapter 1: Founding in the Jungle",
+grammar:"Imperatives & Should / Shouldn't",
+
+listeningText:`Welcome to our new school year! At our school, good rules help everyone learn better. Students must wear the school uniform every day. Jeans and sneakers are not allowed. It is also important to arrive on time. You should not talk while the teacher is explaining. Students must raise their hands before speaking. In the library, you should be quiet and return books on time. Cell phones must be switched off during lessons. Following these rules will help you succeed.`,
+
+q1a:[
+  {q:"Students must wear ___ every day.",opts:["jeans","sneakers","school uniform","sport clothes"],ans:2},
+  {q:"In the library, students should ___.",opts:["talk quietly","use mobile phones","return books on time","bring food"],ans:2}
+],
+q1b:[
+  {q:"What should students do before speaking in class?",ans:"They should raise their hands before speaking in class."},
+  {q:"When must cell phones be switched off?",ans:"Cell phones must be switched off during lessons."},
+  {q:"According to the text, what helps students succeed?",ans:"Following school rules helps students succeed."}
+],
+
+q2:[
+  {q:'"Forbidden" is closest in meaning to:',opts:["difficult","not allowed","boring","strange"],ans:1},
+  {q:'The opposite of "organized" is:',opts:["tidy","clean","messy","smart"],ans:2},
+  {q:'"Effectively" means:',opts:["quietly","slowly","in a way that produces good results","sadly"],ans:2},
+  {q:'Choose the correct form: "Students should manage their time ___."',opts:["smooth","smoothly","smoother","smoothest"],ans:1}
+],
+
+q3:{
+  text:'School rules exist to create a (1)_____ learning environment. Students must follow (2)_____ rules, which include respecting teachers and classmates. Using mobile phones in class is (3)_____. Students should (4)_____ their time well to finish homework on time.',
+  blanks:["safe","behavior","forbidden","manage"],
+  wordBank:["safe","manage","forbidden","organized","behavior"]
+},
+
+q4:{
+  text:`Every school has its own set of rules, but most schools around the world share similar values. School rules help students develop self-control and responsibility. At the same time, they protect everyone's right to learn in a safe environment.\n\nOne of the most common school rules is respecting others. This means listening when someone is speaking and not interrupting. Another important rule is being on time. When students arrive late, they disturb the class and miss important information.\n\nMany students complain that some rules are too strict, but studies show that schools with clear and fair rules produce more successful students. Rules do not limit freedom; instead, they create the conditions for true learning to happen.`,
+  mcq:[
+    {q:"According to the text, school rules help students develop:",opts:["creativity","friendship","self-control and responsibility","languages"],ans:2},
+    {q:"When students arrive late, they:",opts:["get punished","disturb the class","miss lunch","improve their grades"],ans:1}
+  ],
+  open:[
+    {skill:"Main Idea",marks:2,q:"What is the main idea of the text?",ans:"The text discusses the importance and benefits of school rules for students and the learning environment. Rules help develop self-control, responsibility, and protect everyone's right to learn."},
+    {skill:"Extracting Information",marks:2,q:"What are TWO common school rules mentioned in the text?",ans:"1) Respecting others — not interrupting when someone speaks. 2) Being on time — arriving late disturbs the class and causes students to miss important information."},
+    {skill:"Understanding Reference",marks:2,q:'What does "they" refer to in the sentence: "they protect everyone\'s right to learn"?',ans:'"They" refers to school rules mentioned in the previous sentence.'}
+  ]
+},
+
+q5tf:[
+  {s:"Mowgli was found by Shere Khan in the Indian jungle.",ans:false},
+  {s:"Baloo and Bagheera supported Mother Wolf's decision to keep Mowgli.",ans:true},
+  {s:"Bagheera offered a freshly killed deer to the wolf pack.",ans:false},
+  {s:"Mowgli grew up learning the laws of the jungle.",ans:true}
+],
+q5open:[
+  {q:"Why did Shere Khan want to take the baby boy from the wolves?",ans:"Shere Khan believed that humans did not belong in the wild and wanted to remove/destroy the child because he felt threatened by human presence in the jungle. He demanded the child for himself."},
+  {q:"(Critical Thinking) What qualities does Bagheera show when he offers the ox to the wolf pack? What does this tell us about his character?",ans:"Bagheera shows wisdom, generosity, and a deeply protective nature. He is willing to sacrifice something valuable to protect an innocent child, showing that he values justice and kindness above personal gain. He is a noble and courageous character."}
+],
+
+q6:[
+  {orig:'It is important that you follow school rules.',bracket:'(should)',ans:'You should follow school rules.'},
+  {orig:"Don't use your mobile phone in class.",bracket:'(must not)',ans:'You must not use your mobile phone in class.'},
+  {orig:'It is not necessary to bring a dictionary.',bracket:"(don't have to)",ans:"You don't have to bring a dictionary."},
+  {orig:'Arriving on time is important for students.',bracket:'(Students should)',ans:'Students should arrive on time.'}
+],
+
+q7:{
+  context:"Mona is a new student speaking with her classmate Sara about school rules.",
+  lines:[
+    {sp:"Sara",  txt:"Hi Mona! Welcome to our school. Have you read the school rules?", blank:false},
+    {sp:"Mona",  txt:"", blank:true,  num:1, hint:"(Ask about the rules)",  ans:"What are the most important rules? / Can you tell me about the rules?"},
+    {sp:"Sara",  txt:"Well, you must always wear your uniform. Also, you (2)_____ use your phone during lessons.", blank:false, inlineNum:2, inlineAns:"must not / shouldn't"},
+    {sp:"Mona",  txt:"", blank:true,  num:3, hint:"(Ask if you can leave your bag in class)", ans:"Can I leave my bag in the classroom during break? / Am I allowed to leave my bag here?"},
+    {sp:"Sara",  txt:"Yes, you can. But make sure you (4)_____ it locked.", blank:false, inlineNum:4, inlineAns:"keep / leave"},
+    {sp:"Mona",  txt:"Great, thanks for your help!", blank:false}
+  ]
+},
+
+q8:{topic:"Write about the importance of school rules in about 100 words.",
+    ans:`School rules are essential for creating a productive and safe learning environment. They help students develop important life skills such as self-control, responsibility, and respect for others. When everyone follows the same rules, the classroom becomes a fair and organized place where learning can truly happen.\n\nCommon school rules include wearing a uniform, arriving on time, and not using mobile phones during lessons. Although some students may find certain rules too strict, most rules exist to protect everyone's rights and wellbeing.\n\nI believe that students who learn to respect rules at school will also become responsible citizens in society. (102 words)`}
+},
+
+/* ════════════════════════════════════
+   MODEL 2 — Smart Learning + Jungle Book Ch.2-3
+════════════════════════════════════ */
+{
+id:2, name:"Model Exam 2",
+unit:"Unit 8: Learn Smart, Learn Easy",
+story:"The Jungle Book – Chapter 3: The Secret of Fire",
+grammar:"Contrast Connectors: but / however / while",
+
+listeningText:`Did you know that playing certain games can make your brain work harder? Scientists have discovered that brain training games improve concentration and help students solve problems faster. These games focus on memory skills, math, and language learning. However, not all games are educational. Action games can develop quick thinking, but players should be careful about how much time they spend playing. The best approach is to choose games that combine fun with learning, and always balance screen time with physical activities and studying.`,
+
+q1a:[
+  {q:"According to the text, brain training games can improve students' ___.",opts:["physical fitness","concentration","vocabulary","writing skills"],ans:1},
+  {q:"The best approach for students is to choose games that combine fun with ___.",opts:["technology","competition","learning","music"],ans:2}
+],
+q1b:[
+  {q:"What do brain training games focus on?",ans:"Brain training games focus on memory skills, math, and language learning."},
+  {q:"What should students balance screen time with?",ans:"Students should balance screen time with physical activities and studying."},
+  {q:"Are all games educational? What does the text say?",ans:"No, not all games are educational. Action games develop quick thinking, but students need to be careful about how much time they spend playing."}
+],
+
+q2:[
+  {q:'"Concentration" is closest in meaning to:',opts:["relaxation","competition","focusing your attention on one thing","physical exercise"],ans:2},
+  {q:'The opposite of "effective" is:',opts:["difficult","unsuccessful","boring","complicated"],ans:1},
+  {q:'Choose the correct word: "Reading books helps with ___ growth."',opts:["mental","mention","meant","mentally"],ans:0},
+  {q:'"Participate" means:',opts:["to watch others","to take part in an activity","to organize events","to learn something"],ans:1}
+],
+
+q3:{
+  text:'Many teachers use games in their classrooms because they make learning more (1)_____. Games are especially useful for (2)_____ students who find it difficult to speak in front of others. They help students (3)_____ new ideas without fear of making mistakes. Games that (4)_____ fun with education are the most popular.',
+  blanks:["effective","shy","discover","combine"],
+  wordBank:["combine","shy","effective","discover","mental"]
+},
+
+q4:{
+  text:`The way we learn has changed dramatically in recent years. Twenty years ago, most students learned by reading books and writing notes. Today, technology has opened new doors for education. Students can now watch educational videos, use learning apps, and even join online classrooms from anywhere in the world.\n\nHowever, some teachers worry that students are becoming too dependent on technology. They believe that traditional methods, such as reading books and writing by hand, are still important for developing deep understanding and memory.\n\nThe key is finding the right balance. Students who use technology wisely while still practicing traditional study skills tend to perform better in exams. Learning is most effective when it is varied and engaging.`,
+  mcq:[
+    {q:"Some teachers worry that students are becoming too ___.",opts:["active in class","dependent on technology","interested in science","focused on sports"],ans:1},
+    {q:"Students who use technology wisely while practicing traditional skills tend to ___.",opts:["struggle in exams","avoid reading","perform better in exams","prefer online classes"],ans:2}
+  ],
+  open:[
+    {skill:"Main Idea",marks:2,q:"What is the main idea of the text?",ans:"The text discusses how learning methods have changed with technology and emphasizes the importance of balancing technology with traditional study methods for the best results."},
+    {skill:"Guessing Vocabulary Meaning",marks:2,q:'What does "dramatically" mean in the sentence "The way we learn has changed dramatically"?',ans:'"Dramatically" means greatly or in a very noticeable and significant way. The word shows that the change in learning methods has been major and striking.'},
+    {skill:"Critical Thinking",marks:2,q:"Do you think technology helps or hinders learning? Support your answer with evidence from the text.",ans:"Technology helps learning when used wisely. The text shows it provides access to videos, apps, and online classrooms. However, over-reliance on technology can weaken memory and deep thinking. The text supports balancing both approaches for best exam results."}
+  ]
+},
+
+q5tf:[
+  {s:"Mowgli learned the laws of the jungle from Baloo the bear.",ans:true},
+  {s:"Shere Khan was pleased that Mowgli joined the wolf pack.",ans:false},
+  {s:"Bagheera warned Mowgli that Shere Khan would one day challenge him.",ans:true},
+  {s:"Mowgli stole burning coals from a nearby town.",ans:false}
+],
+q5open:[
+  {q:"How did Mowgli use fire at the wolf council, and what was the result?",ans:"At the wolf council, Mowgli revealed burning coals (the secret of fire) that he had stolen from a nearby village. He used the fire to drive Shere Khan back, as animals fear fire. This proved Mowgli's power, but he still felt sad because he sensed the jungle no longer fully accepted him."},
+  {q:"(Critical Thinking) Bagheera said: 'Men have one power the jungle fears.' What does this quote reveal about the relationship between humans and nature in the story?",ans:"The quote reveals that humans possess unique abilities (like fire and intelligence) that give them power over nature. However, the story shows that power alone does not mean belonging. Mowgli's story teaches that true harmony with nature requires respect, not just strength."}
+],
+
+q6:[
+  {orig:"Educational games are fun. They cost a lot of money.",bracket:"(but)",ans:"Educational games are fun, but they cost a lot of money."},
+  {orig:"Students love interactive lessons. Some prefer traditional methods.",bracket:"(However,)",ans:"Students love interactive lessons. However, some prefer traditional methods."},
+  {orig:"Technology helps learning. It cannot replace good teachers.",bracket:"(but)",ans:"Technology helps learning, but it cannot replace good teachers."},
+  {orig:"Some students prefer quiet tasks. Others enjoy active group work.",bracket:"(While)",ans:"While some students prefer quiet tasks, others enjoy active group work."}
+],
+
+q7:{
+  context:"Two classmates, Adam and Sara, are discussing study methods before an exam.",
+  lines:[
+    {sp:"Adam", txt:"I'm worried about the upcoming exam.", blank:false},
+    {sp:"Sara", txt:"", blank:true, num:1, hint:"(Ask how he/she studies)", ans:"How do you usually study? / What is your study method?"},
+    {sp:"Adam", txt:"I read my notes, but I don't think it's enough. (2)_____ apps help you learn?", blank:false, inlineNum:2, inlineAns:"Do / Can / Have"},
+    {sp:"Sara", txt:"Yes! I use vocabulary apps. (3)_____, I still prefer reading my textbook for grammar.", blank:false, inlineNum:3, inlineAns:"However / But"},
+    {sp:"Adam", txt:"", blank:true, num:4, hint:"(Ask which apps she recommends)", ans:"Which apps do you recommend? / What apps are most helpful?"},
+    {sp:"Sara", txt:"I use vocabulary builders and past exam practice tools. They really help!", blank:false}
+  ]
+},
+
+q8:{topic:"Write about the best ways to learn English in about 100 words.",
+    ans:`Learning English effectively requires a combination of good strategies. First, reading English books, articles, and stories builds vocabulary and grammar skills. Second, watching English videos and films helps with listening and pronunciation. Third, practicing speaking with friends or classmates, even making mistakes, is essential for developing confidence.\n\nUsing educational apps for vocabulary and grammar practice is also helpful, especially when you have limited time. However, the most important factor is consistency. Studying a little every day is far more effective than studying for many hours once a week.\n\nFinally, enjoying the language through music, films, or books makes the learning process more fun and memorable. (101 words)`}
+},
+
+/* ════════════════════════════════════
+   MODEL 3 — Jobs & Skills + Jungle Book Ch.3-4
+════════════════════════════════════ */
+{
+id:3, name:"Model Exam 3",
+unit:"Unit 9: Jobs & Skills",
+story:"The Jungle Book – Chapter 3 & 4: Fire & Victory",
+grammar:"Cause & Effect: because / since / so / therefore / as a result",
+
+listeningText:`Choosing the right career is one of the most important decisions you will ever make. A good career gives you motivation and a sense of personal satisfaction. When thinking about jobs, you should consider your interests, skills, and personality. For example, if you enjoy helping people, you might consider nursing or social work. If you love technology, computer science or engineering could be perfect for you. Remember, choosing a career just for money is not always the best idea. True satisfaction comes when you love what you do.`,
+
+q1a:[
+  {q:"According to the text, a good career gives you motivation and ___.",opts:["wealth","fame","personal satisfaction","travel"],ans:2},
+  {q:"What should you consider when choosing a career?",opts:["only your grades","your interests, skills, and personality","your friends' opinions","the salary only"],ans:1}
+],
+q1b:[
+  {q:"What career might suit someone who enjoys helping people?",ans:"Nursing or social work might suit someone who enjoys helping people."},
+  {q:"Why is choosing a career just for money not always a good idea?",ans:"Because true satisfaction comes when you love what you do, not just when you earn a high salary."},
+  {q:"Name one career mentioned in the text for someone who loves technology.",ans:"Computer science or engineering would suit someone who loves technology."}
+],
+
+q2:[
+  {q:'"Satisfaction" is closest in meaning to:',opts:["disappointment","confusion","a feeling of happiness about what you have done","stress"],ans:2},
+  {q:'The opposite of "motivation" is:',opts:["laziness","indifference","excitement","courage"],ans:1},
+  {q:'Choose the correct word: "Choosing the wrong career can cause ___ and unhappiness."',opts:["satisfaction","success","stress","motivation"],ans:2},
+  {q:'"Qualifications" are:',opts:["feelings about a job","skills, training, or certificates needed for a job","the money you earn","the hours you work"],ans:1}
+],
+
+q3:{
+  text:`Before choosing a career, it is important to understand your (1)_____ and what activities you enjoy. You should also know your (2)_____ so you can find jobs that suit your abilities. Look for job (3)_____ in growing fields. If you choose a career you love, you will feel (4)_____ of your work every day.`,
+  blanks:["interests","strengths","opportunities","proud"],
+  wordBank:["opportunities","proud","strengths","disappointed","interests"]
+},
+
+q4:{
+  text:`Job interviews can be both stressful and exciting. They give employers the chance to meet potential employees and decide if they are right for the position. At the same time, interviews give candidates the opportunity to learn about the company and decide if the job suits them.\n\nPreparation is the key to a successful interview. Candidates should research the company, practice answering common questions, and dress professionally. During the interview, it is important to be honest, confident, and polite.\n\nOne important tip is to prepare questions to ask the interviewer. This shows that you are genuinely interested in the job and have done your research. An interview is a two-way conversation, not just an examination.`,
+  mcq:[
+    {q:"The main purpose of a job interview is to:",opts:["test language skills","allow employers to meet candidates and assess them","sign a work contract","check academic certificates"],ans:1},
+    {q:"One important tip for a successful interview is to:",opts:["arrive late","avoid eye contact","prepare questions to ask the interviewer","speak very quickly"],ans:2}
+  ],
+  open:[
+    {skill:"Main Idea",marks:2,q:"What is the main idea of the text?",ans:"The text gives practical advice about how to prepare for and succeed in a job interview. It emphasizes preparation, professionalism, and treating the interview as a two-way conversation."},
+    {skill:"Extracting Information",marks:2,q:"What THREE things should candidates do to prepare for an interview?",ans:"1) Research the company before the interview. 2) Practice answering common interview questions. 3) Dress professionally."},
+    {skill:"Understanding Reference",marks:2,q:'What does "They" refer to in "They give employers the chance to meet potential employees"?',ans:'"They" refers to job interviews mentioned at the beginning of the paragraph.'}
+  ]
+},
+
+q5tf:[
+  {s:"Shere Khan whispered the truth to the wolves about Mowgli.",ans:false},
+  {s:"Bagheera advised Mowgli to learn the secret of fire.",ans:true},
+  {s:"Mowgli used fire successfully to drive Shere Khan back at the wolf council.",ans:true},
+  {s:"Mowgli used a herd of elephants to trap Shere Khan in Chapter 4.",ans:false}
+],
+q5open:[
+  {q:"Why did Shere Khan try to turn the wolves against Mowgli?",ans:"Shere Khan wanted the wolves to reject Mowgli because he hated humans and believed they did not belong in the jungle. He whispered lies to the wolf pack, warning them that Mowgli would bring fire and destruction to the jungle, which made some wolves doubt whether Mowgli should stay."},
+  {q:"(Critical Thinking) What does fire symbolize in The Jungle Book? Why was it important for Mowgli to learn about it?",ans:"Fire symbolizes human power — the one thing jungle animals fear most. For Mowgli, learning about fire was essential for survival and self-defense. It was the only weapon that could protect him from Shere Khan. More deeply, fire represents the boundary between the human world and the animal world, highlighting Mowgli's unique identity as both human and jungle-raised."}
+],
+
+q6:[
+  {orig:"The bus was late. We missed the class.",bracket:"(so)",ans:"The bus was late, so we missed the class."},
+  {orig:"She worked hard. She got a good job.",bracket:"(because)",ans:"She got a good job because she worked hard. / Because she worked hard, she got a good job."},
+  {orig:"He didn't prepare for the interview. He failed.",bracket:"(As a result,)",ans:"He didn't prepare for the interview. As a result, he failed."},
+  {orig:"I enjoyed the job. I loved helping people.",bracket:"(since)",ans:"I enjoyed the job since I loved helping people. / Since I loved helping people, I enjoyed the job."}
+],
+
+q7:{
+  context:"A student is asking a career counselor for advice about future careers.",
+  lines:[
+    {sp:"Student", txt:"Excuse me, I need some career advice.", blank:false},
+    {sp:"Counselor", txt:"", blank:true, num:1, hint:"(Invite the student to share interests)", ans:"Of course! Tell me about your interests. / What are you interested in?"},
+    {sp:"Student", txt:"I love working with computers. (2)_____ career would be best for me?", blank:false, inlineNum:2, inlineAns:"What / Which"},
+    {sp:"Counselor", txt:"Computer science or engineering would be perfect. Do you also have a talent for design?", blank:false},
+    {sp:"Student", txt:"", blank:true, num:3, hint:"(Confirm interest in design and ask for more advice)", ans:"Yes, I enjoy drawing and design. What would be the best career choice for me?"},
+    {sp:"Counselor", txt:"Then (4)_____ design or software engineering could be ideal for you!", blank:false, inlineNum:4, inlineAns:"graphic / web"}
+  ]
+},
+
+q8:{topic:"Write about your dream career and why you chose it in about 100 words.",
+    ans:`My dream career is to become a doctor. I have always admired the way doctors help people during their most difficult moments. Seeing someone recover from an illness because of medical care is deeply satisfying and meaningful.\n\nTo achieve this goal, I am working hard at school, especially in science and biology. I know that becoming a doctor requires many years of study and dedication, but I am motivated by the positive impact I could have on people's lives.\n\nI believe that choosing a career that combines your passion with helping others is the best way to find true satisfaction and purpose in life. (102 words)`}
+},
+
+/* ════════════════════════════════════
+   MODEL 4 — Storytelling + Jungle Book Finale
+════════════════════════════════════ */
+{
+id:4, name:"Model Exam 4",
+unit:"Unit 10: Storytelling",
+story:"The Jungle Book – Chapter 4: The Defeat of Shere Khan",
+grammar:"Past Perfect Tense: had + past participle",
+
+listeningText:`Stories have been told for thousands of years. Long before books were invented, people passed down their knowledge and values through storytelling. Every culture has its own folktales and fairy tales that teach important lessons about life. A good story always has three main parts: a beginning that introduces the characters and setting, a middle where the problem or conflict develops, and an ending where the conflict is resolved. The very best stories leave the reader or listener thinking about their message long after they have finished.`,
+
+q1a:[
+  {q:"Before books were invented, people passed down knowledge through ___.",opts:["writing","pictures","storytelling","drawing"],ans:2},
+  {q:"Where does the problem or conflict develop in a good story?",opts:["the beginning","the ending","the title","the middle"],ans:3}
+],
+q1b:[
+  {q:"What do folktales and fairy tales teach?",ans:"They teach important lessons about life."},
+  {q:"What happens in the middle part of a good story?",ans:"The problem or conflict develops in the middle of a good story."},
+  {q:"What makes the very best stories special?",ans:"The very best stories leave the reader thinking about their message long after they have finished reading or listening."}
+],
+
+q2:[
+  {q:'"Precious" is closest in meaning to:',opts:["common","broken","very valuable and important","old and damaged"],ans:2},
+  {q:'The opposite of "courage" is:',opts:["bravery","cowardice","wisdom","strength"],ans:1},
+  {q:'Choose the correct word: "Cinderella\'s glass ___ were left at the palace."',opts:["slippers","gloves","crown","ring"],ans:0},
+  {q:'"Generations" refers to:',opts:["different countries","a large gathering","people born and living at about the same time","ancient stories"],ans:2}
+],
+
+q3:{
+  text:`Cinderella lived as a (1)_____ in her own home after her father died. Her stepmother was (2)_____ and made her do all the housework. One evening, Cinderella's kind fairy appeared and created a (3)_____ dress for her. She went to the palace but had to leave before (4)_____ when the magic spell would end.`,
+  blanks:["servant","cruel","magical","midnight"],
+  wordBank:["servant","cruel","magical","midnight","grateful"]
+},
+
+q4:{
+  text:`Fairy tales have been told around the world for hundreds of years. Originally, these stories were not written only for children. They contained deep messages about life, morality, and human nature. Classic stories like Cinderella, Snow White, and Sleeping Beauty explore themes of kindness, patience, and the triumph of good over evil.\n\nToday, many of these stories have been adapted into films and modern retellings. While some people believe that the original stories are too dark or frightening for young children, others argue that they teach important life lessons that cannot be found elsewhere.\n\nWhatever your opinion, there is no doubt that fairy tales continue to capture the imagination of people of all ages. Their magic never truly fades.`,
+  mcq:[
+    {q:"Originally, fairy tales were written:",opts:["only for adults","only for children","not only for children","for school teachers"],ans:2},
+    {q:"According to the text, some people believe original fairy tales are:",opts:["too educational","too simple","too dark or frightening","too modern"],ans:2}
+  ],
+  open:[
+    {skill:"Main Idea",marks:2,q:"What is the main idea of the text?",ans:"The text discusses the history, themes, and lasting importance of fairy tales. It explores how these stories carry deep messages about life and morality, and continue to captivate people of all ages despite modern adaptations."},
+    {skill:"Extracting Information",marks:2,q:"What themes do classic fairy tales like Cinderella explore?",ans:"Classic fairy tales explore themes of kindness, patience, and the triumph of good over evil."},
+    {skill:"Understanding Reference",marks:2,q:'What does "Their magic" refer to in the last sentence of the text?',ans:'"Their magic" refers to the magic or captivating appeal and power of fairy tales.'}
+  ]
+},
+
+q5tf:[
+  {s:"Mowgli used a herd of cattle to trap Shere Khan at a narrow pass.",ans:true},
+  {s:"After his victory, all the wolves celebrated Mowgli's success.",ans:false},
+  {s:"Mowgli felt completely happy after defeating Shere Khan.",ans:false},
+  {s:"Mowgli decided to leave the wolf pack after his victory.",ans:true}
+],
+q5open:[
+  {q:"How did Mowgli defeat Shere Khan in Chapter Four? Describe the event.",ans:"Mowgli used his cunning and intelligence to trap Shere Khan at a narrow pass. He drove a herd of cattle through the pass, stamping over Shere Khan and defeating him. This showed Mowgli's cleverness — he used strategy rather than direct physical force."},
+  {q:"(Critical Thinking) Why did Mowgli feel sad after his victory over Shere Khan? What does this reveal about his character?",ans:"Despite winning the battle, Mowgli felt sad because he realized he belonged to neither the human world nor the jungle world entirely. Some wolves had turned against him, and he understood that true belonging meant more to him than winning a fight. This shows Mowgli is sensitive, thoughtful, and deeply values friendship and loyalty over power."}
+],
+
+q6:[
+  {orig:"She finished her homework. Then her friend arrived.",bracket:"(By the time)",ans:"By the time her friend arrived, she had finished her homework."},
+  {orig:"He ate dinner. Then he watched a film.",bracket:"(After)",ans:"After he had eaten dinner, he watched a film."},
+  {orig:"They left the station. Then the train arrived.",bracket:"(By the time)",ans:"By the time the train arrived, they had left the station."},
+  {orig:"She studied hard. That's why she passed the test.",bracket:"(because)",ans:"She passed the test because she had studied hard."}
+],
+
+q7:{
+  context:"Two friends, Layla and Omar, are discussing a story they both read — Cinderella.",
+  lines:[
+    {sp:"Layla", txt:"I just finished reading Cinderella. Have you read it?", blank:false},
+    {sp:"Omar", txt:"Yes! (1)_____ your favorite part of the story?", blank:false, inlineNum:1, inlineAns:"What was / What is"},
+    {sp:"Layla", txt:"I loved the ball scene. The way the kind fairy helped her was amazing.", blank:false},
+    {sp:"Omar", txt:"", blank:true, num:2, hint:"(Ask for Layla's opinion about the stepmother)", ans:"What do you think about the stepmother? / How do you feel about the way the stepmother treated Cinderella?"},
+    {sp:"Layla", txt:"I think she was (3)_____ because she treated Cinderella like a servant.", blank:false, inlineNum:3, inlineAns:"cruel / unkind / unfair"},
+    {sp:"Omar", txt:"", blank:true, num:4, hint:"(Ask what lesson the story teaches)", ans:"What lesson do you think this story teaches us? / What is the moral of the story?"}
+  ]
+},
+
+q8:{topic:"Write about your favorite story or fairy tale and explain what lesson it teaches in about 100 words.",
+    ans:`My favorite fairy tale is Cinderella. It tells the story of a kind girl who suffers under the cruelty of her stepmother but never loses her hope or good nature. With the help of a magical fairy, she attends a royal ball and eventually marries the prince.\n\nThe story teaches us that kindness, patience, and inner beauty are always more valuable than wealth or status. Cinderella never became bitter or cruel despite her difficult life, and in the end, her goodness was rewarded.\n\nI believe this lesson is as relevant today as it was when the story was first written. Being kind in difficult situations shows true strength of character. (108 words)`}
+},
+
+/* ════════════════════════════════════
+   MODEL 5 — Desert & Earth + Jungle Book Full Review
+════════════════════════════════════ */
+{
+id:5, name:"Model Exam 5",
+unit:"Units 11–12: Desert Life & Our Incredible Earth",
+story:"The Jungle Book – Complete Story Review",
+grammar:"Present Perfect & Past Simple / Continuous",
+
+listeningText:`Our planet Earth is a truly incredible place. It is about 4.5 billion years old. The Sahara Desert is so enormous that astronauts can see it from space. The Amazon rainforest is often called the lungs of the Earth because it produces much of the oxygen we breathe every day. Mount Everest is the highest mountain on Earth, and many brave climbers have tried to reach its frozen summit. Interestingly, scientists believe that humans have explored only about five percent of the world's oceans. There is still so much to discover about our amazing planet.`,
+
+q1a:[
+  {q:'The Amazon rainforest is called "the lungs of the Earth" because it ___.',opts:["has many animals","is always green","produces a lot of oxygen","is very large"],ans:2},
+  {q:"How much of the world's oceans have humans explored?",opts:["about 50%","about 25%","about 15%","about 5%"],ans:3}
+],
+q1b:[
+  {q:"How old is planet Earth, according to the text?",ans:"Earth is about 4.5 billion years old."},
+  {q:"What is special about the Sahara Desert?",ans:"It is so enormous that astronauts can see it from space."},
+  {q:"What does the text suggest about the world's oceans?",ans:"There is still much to discover about the oceans, as humans have only explored about 5% of them."}
+],
+
+q2:[
+  {q:'"Incredible" is closest in meaning to:',opts:["ordinary","large","extremely surprising and amazing","ancient"],ans:2},
+  {q:'The opposite of "conserve" is:',opts:["protect","waste","save","preserve"],ans:1},
+  {q:'"Irrigation" means:',opts:["moving from place to place","living in the desert","bringing water to land to help crops grow","protecting the environment"],ans:2},
+  {q:'Choose the correct word: "Desert communities have learned to ___ to difficult conditions."',opts:["adapt","adoption","adaptive","adopting"],ans:0}
+],
+
+q3:{
+  text:`Earth's (1)_____ is strong enough to hold the atmosphere in place. The atmosphere protects us from harmful solar (2)_____. Our planet has amazing natural (3)_____ including deserts, mountains, and forests. The Amazon (4)_____ produces a large amount of the world's oxygen and is home to millions of species.`,
+  blanks:["gravity","radiation","landscapes","rainforest"],
+  wordBank:["gravity","radiation","landscapes","explore","rainforest"]
+},
+
+q4:{
+  text:`Desert communities around the world have developed remarkable ways to survive in one of Earth's most challenging environments. The Bedouin people of the Arabian Desert are famous for their nomadic lifestyle, travelling across vast sand dunes with their camels in search of water and grazing land. Their traditional tents protect them from the burning sun and dangerous sandstorms.\n\nIn North America, Native American tribes like the Hopi built communities in desert regions and developed clever irrigation systems to grow corn, beans, and squash in dry soil. They also learned to store water underground during rare rainfalls.\n\nIn modern desert towns, people must conserve water carefully and use solar energy to power their homes. Despite the difficulties, many people choose to live in deserts because they appreciate the peaceful environment and stunning landscapes that few others get to experience.`,
+  mcq:[
+    {q:"The Bedouin people are famous for their ___ lifestyle.",opts:["farming","modern","nomadic","industrial"],ans:2},
+    {q:"The Hopi people developed irrigation systems in order to ___.",opts:["find underground water","grow crops in dry desert soil","travel across sand dunes","build permanent stone cities"],ans:1}
+  ],
+  open:[
+    {skill:"Extracting Information",marks:2,q:"What energy source do modern desert communities use, and why?",ans:"Modern desert communities use solar energy to power their homes because it is a clean and abundant energy source in desert environments where sunlight is extremely strong throughout the year."},
+    {skill:"Guessing Vocabulary Meaning",marks:2,q:'What does "vast" mean in the phrase "vast sand dunes"?',ans:'"Vast" means extremely large, wide, or extensive. It describes something that seems to stretch endlessly, like the huge sand dunes of the Arabian Desert.'},
+    {skill:"Critical Thinking",marks:2,q:"Why do you think some people choose to live in deserts despite the extreme difficulties? Give TWO reasons.",ans:"1) Many desert people, like the Bedouin, have a deep cultural connection to the land — it is their ancestral home and part of their identity. 2) Some people are drawn to the unique beauty, the peaceful silence, and the stunning landscapes of the desert. Living there gives a sense of adventure and connection to nature that is impossible to find elsewhere."}
+  ]
+},
+
+q5tf:[
+  {s:"Mowgli was named 'little frog' in The Jungle Book.",ans:true},
+  {s:"Bagheera was a white panther who lived in the jungle.",ans:false},
+  {s:"Mowgli learned the secret of fire from Baloo the bear.",ans:false},
+  {s:"In the end, Mowgli decided to leave the wolf pack.",ans:true}
+],
+q5open:[
+  {q:"Describe Mowgli's journey from being found in the jungle to his final decision to leave the wolf pack.",ans:"Mowgli was discovered as a baby by Father Wolf and Mother Wolf, who protected him from Shere Khan. Bagheera offered an ox so the wolf pack would accept him. He grew up learning jungle laws from Baloo. When Shere Khan turned wolves against him, Mowgli learned the secret of fire and used it to drive the tiger away at the wolf council. In Chapter 4, he cleverly trapped Shere Khan with cattle and defeated him. Despite his victory, feeling he belonged to neither the jungle nor the human world, he decided to leave the pack."},
+  {q:"(Critical Thinking) The Jungle Book explores the theme of identity and belonging. How does Mowgli's story reflect this theme?",ans:"Mowgli's journey reflects the complexity of identity because he is a human raised by animals, permanently caught between two worlds. He is too human for the jungle (using fire, speaking to villagers) yet too jungle-raised for the human world. His story shows that identity is not simply determined by where you were born, but by the relationships, values, and loyalties you form. True belonging requires acceptance from others — and Mowgli's tragedy is that he must leave the jungle despite loving it, because acceptance was never truly complete."}
+],
+
+q6:[
+  {orig:"Scientists found new ocean species last year.",bracket:"(Scientists have)",ans:"Scientists have found / discovered new ocean species."},
+  {orig:"She went to the Sahara Desert once in her life.",bracket:"(has been)",ans:"She has been to the Sahara Desert once in her life."},
+  {orig:"She never went to the Amazon rainforest.",bracket:"(has never)",ans:"She has never been to the Amazon rainforest."},
+  {orig:"While Omar was watering the plants, his brother cleaned his room.",bracket:"(was cleaning)",ans:"While Omar was watering the plants, his brother was cleaning his room."}
+],
+
+q7:{
+  context:"Two students, Hana and Karim, are discussing environmental protection after a class.",
+  lines:[
+    {sp:"Hana", txt:"Have you heard about the Amazon rainforest fires?", blank:false},
+    {sp:"Karim", txt:"Yes, it's terrible! (1)_____ do you think we can do to help?", blank:false, inlineNum:1, inlineAns:"What"},
+    {sp:"Hana", txt:"I think we should reduce plastic use and plant more trees.", blank:false},
+    {sp:"Karim", txt:"", blank:true, num:2, hint:"(Express agreement and suggest another action)", ans:"I agree! We should also raise awareness about environmental issues. / That's a great idea. We should also save energy at home."},
+    {sp:"Hana", txt:"(3)_____ you signed the online petition to protect the rainforest yet?", blank:false, inlineNum:3, inlineAns:"Have"},
+    {sp:"Karim", txt:"", blank:true, num:4, hint:"(Say you haven't and ask for the link)", ans:"Not yet. Could you send me the link? / No, I haven't. Can you share the link with me?"}
+  ]
+},
+
+q8:{topic:"Write about what you can do to help protect the environment in about 100 words.",
+    ans:`Protecting our environment is one of the most important responsibilities we have. There are many simple actions that every person can take to make a real difference. First, we should reduce our use of plastic bags and bottles by choosing reusable alternatives. Second, saving energy at home by switching off lights and electronics when not in use helps reduce carbon emissions.\n\nPlanting trees is another effective way to help the environment and fight climate change. We should also avoid wasting water and support clean energy sources like solar power.\n\nEducating others about environmental protection is equally important. When communities work together, even small actions can create a significant positive impact on our planet. (106 words)`}
+}
+
+]; // end MODELS
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let currentModel = null;
+const sectionAutoScores = {};
+let examSubmitted = false;
+let autoScore = 0;
+let selfScore = 0;
+const selfScores = {};
+const selfMax = {};
+
+// ═══════════════════════════════════════════════
+//  BUILD WELCOME CARDS
+// ═══════════════════════════════════════════════
+function buildWelcome(){
+  const grid = document.getElementById('models-grid');
+  MODELS.forEach(m=>{
+    const card = document.createElement('div');
+    card.className='model-card';
+    card.innerHTML=`
+      <div class="mc-num">0${m.id}</div>
+      <div class="mc-title">${m.name}</div>
+      <div class="mc-unit">📚 ${m.unit}</div>
+      <div class="mc-story">📖 ${m.story}</div>
+      <div class="mc-unit">✏️ ${m.grammar}</div>
+      <button class="mc-btn" onclick="startExam(${m.id})">▶ Start Exam</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  START EXAM
+// ═══════════════════════════════════════════════
+function startExam(id){
+  currentModel = MODELS.find(m=>m.id===id);
+  examSubmitted = false; autoScore = 0; selfScore = 0;
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('exam-screen').style.display='block';
+  document.getElementById('eh-title').textContent = currentModel.name;
+  document.getElementById('eh-meta').textContent = currentModel.unit + ' · ' + currentModel.story;
+  document.getElementById('results-panel').style.display='none';
+  document.getElementById('results-panel').innerHTML='';
+  document.getElementById('submit-btn').disabled=false;
+  document.getElementById('submit-btn').textContent='✅ Submit & Check Answers';
+  renderExam(currentModel);
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER EXAM
+// ═══════════════════════════════════════════════
+function renderExam(m){
+  const cont = document.getElementById('exam-content');
+  cont.innerHTML='';
+
+  // ── SECTION A: LISTENING ──
+  cont.innerHTML += `
+  <div class="sec-hdr"><div class="sec-hdr-inner">
+    <div class="sec-hdr-title">A. Listening</div>
+    <div class="sec-hdr-marks">5 Marks</div>
+  </div></div>
+  <div class="q-section">
+    <div class="q-block">
+      <div class="q-label">Listening Text</div>
+      <div class="listen-note">📢 In the real exam this text is read aloud. Read it carefully below:</div>
+      <div class="listen-box">${m.listeningText}</div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 1.a</strong> Choose the correct answer from a, b, c or d.</div>
+        <div class="q-marks">2 Marks</div>
+      </div>
+      ${m.q1a.map((q,i)=>renderMCQ(q,`q1a_${i}`,`(${i+1})`)).join('')}
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 1.b</strong> Listen again and answer the following questions.</div>
+        <div class="q-marks">3 Marks</div>
+      </div>
+      ${m.q1b.map((q,i)=>renderOpen(q,`q1b_${i}`,i+1,'1 Mark')).join('')}
+    </div>
+  </div>
+  <div class="section-divider"></div>`;
+
+  // ── SECTION B: READING ──
+  cont.innerHTML += `
+  <div class="sec-hdr"><div class="sec-hdr-inner">
+    <div class="sec-hdr-title">B. Reading</div>
+    <div class="sec-hdr-marks">15 Marks</div>
+  </div></div>
+  <div class="q-section">
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 2.</strong> Choose the correct answer from a, b, c or d. <em style="font-size:.8rem;color:#64748b">(vocabulary)</em></div>
+        <div class="q-marks">2 Marks</div>
+      </div>
+      ${m.q2.map((q,i)=>renderMCQ(q,`q2_${i}`,`(${i+1})`,'half')).join('')}
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 3.</strong> Read and complete the text with ONE word from the box.</div>
+        <div class="q-marks">2 Marks</div>
+      </div>
+      ${renderQ3(m.q3)}
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 4.</strong> Read the following text, then answer the questions.</div>
+        <div class="q-marks">7 Marks</div>
+      </div>
+      <div class="read-box">${m.q4.text.replace(/\n\n/g,'<br><br>')}</div>
+      <div style="margin-bottom:10px"><strong style="font-size:.85rem">4.a Choose the correct answer: <span style="color:#94a3b8;font-weight:600">(1 mark)</span></strong></div>
+      ${m.q4.mcq.map((q,i)=>renderMCQ(q,`q4m_${i}`,`(${i+1})`,'half')).join('')}
+      <div style="margin:14px 0 10px"><strong style="font-size:.85rem">4.b Answer the following questions: <span style="color:#94a3b8;font-weight:600">(6 marks – 2 marks each)</span></strong></div>
+      ${m.q4.open.map((q,i)=>renderOpenSkill(q,`q4o_${i}`,i+1)).join('')}
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 5. Story:</strong> ${m.story}</div>
+        <div class="q-marks">4 Marks</div>
+      </div>
+      <div style="margin-bottom:10px"><strong style="font-size:.85rem">5.a Write True (T) or False (F): <span style="color:#94a3b8;font-weight:600">(2 marks – ½ each)</span></strong></div>
+      ${m.q5tf.map((item,i)=>renderTF(item,`q5tf_${i}`,i+1)).join('')}
+      <div style="margin:14px 0 10px"><strong style="font-size:.85rem">5.b Answer the following questions: <span style="color:#94a3b8;font-weight:600">(2 marks – 1 each)</span></strong></div>
+      ${m.q5open.map((q,i)=>renderOpen(q,`q5o_${i}`,i+1,'1 Mark')).join('')}
+    </div>
+
+  </div>
+  <div class="section-divider"></div>`;
+
+  // ── SECTION C: WRITING ──
+  cont.innerHTML += `
+  <div class="sec-hdr"><div class="sec-hdr-inner">
+    <div class="sec-hdr-title">C. Writing</div>
+    <div class="sec-hdr-marks">10 Marks</div>
+  </div></div>
+  <div class="q-section">
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 6.</strong> Rewrite the following sentences using the word(s) in brackets. <em style="font-size:.8rem;color:#64748b">(One mark each)</em></div>
+        <div class="q-marks">4 Marks</div>
+      </div>
+      ${m.q6.map((item,i)=>renderRewrite(item,`q6_${i}`,i+1)).join('')}
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 7.</strong> Complete the following dialog. <em style="font-size:.8rem;color:#64748b">(½ mark each)</em></div>
+        <div class="q-marks">2 Marks</div>
+      </div>
+      ${renderDialog(m.q7)}
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-text"><strong>Question 8.</strong> Write a text of about 100 words on:</div>
+        <div class="q-marks">4 Marks</div>
+      </div>
+      ${renderEssay(m.q8)}
+    </div>
+
+  </div>`;
+
+  // Bind events after render
+  bindWordBank();
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER HELPERS
+// ═══════════════════════════════════════════════
+function renderMCQ(q,id,num,type='full'){
+  const letters=['a','b','c','d'];
+  const markText = type==='half' ? '(½ mark)' : '(1 mark)';
+  return `
+  <div class="open-q" style="margin-bottom:14px">
+    <div class="sub-q-text">${num}. ${q.q} <span style="font-size:.72rem;color:#94a3b8">${markText}</span></div>
+    <div class="opts-grid" data-id="${id}" data-ans="${q.ans}">
+      ${q.opts.map((o,i)=>`
+        <button class="opt-btn" data-opt="${i}" onclick="selectOpt(this,'${id}')">
+          <span class="opt-ltr">${letters[i]}</span>${o}
+        </button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderOpen(q,id,num,markLabel){
+  return `
+  <div class="open-q" id="oq_${id}">
+    <div class="open-label">
+      <span>${num}. ${q.q}</span>
+      <span class="skill-tag">${markLabel}</span>
+    </div>
+    <textarea class="open-ta" id="ta_${id}" placeholder="Write your answer here..." rows="2"></textarea>
+    <div>
+      <button class="reveal-btn" onclick="revealAns('${id}')">Show Model Answer</button>
+    </div>
+    <div class="model-ans-box" id="ma_${id}">
+      <strong>✅ Model Answer</strong>${q.ans}
+    </div>
+    <div class="marks-input" id="mi_${id}">
+      <span class="mi-label">Self-mark:</span>
+      ${['0','½','1'].map(v=>`<button class="mi-btn" onclick="setSelfMark('${id}',${v==='½'?0.5:Number(v)},this)">${v}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderOpenSkill(q,id,num){
+  return `
+  <div class="open-q" id="oq_${id}">
+    <div class="open-label">
+      <span>${num}. ${q.q}</span>
+      <span class="skill-tag">${q.skill} – 2 Marks</span>
+    </div>
+    <textarea class="open-ta" id="ta_${id}" placeholder="Write your answer here..." rows="3"></textarea>
+    <div>
+      <button class="reveal-btn" onclick="revealAns('${id}')">Show Model Answer</button>
+    </div>
+    <div class="model-ans-box" id="ma_${id}">
+      <strong>✅ Model Answer</strong>${q.ans}
+    </div>
+    <div class="marks-input" id="mi_${id}">
+      <span class="mi-label">Self-mark:</span>
+      ${['0','1','2'].map(v=>`<button class="mi-btn" onclick="setSelfMark('${id}',${Number(v)},this)">${v}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderTF(item,id,num){
+  return `
+  <div class="tf-item" data-id="${id}" data-ans="${item.ans}">
+    <div class="tf-text">${num}. ${item.s}</div>
+    <div class="tf-btns">
+      <button class="tf-btn" data-val="true" onclick="selectTF(this,'${id}')">T</button>
+      <button class="tf-btn" data-val="false" onclick="selectTF(this,'${id}')">F</button>
+    </div>
+  </div>`;
+}
+
+function renderQ3(q3){
+  // Parse text and create selects for blanks
+  let html = `<div style="margin-bottom:10px;font-size:.8rem;color:#64748b;font-weight:600">Word Bank: <strong style="color:#1a1a2e">(One word is extra)</strong></div>`;
+  html += `<div class="word-bank" id="word-bank">`;
+  q3.wordBank.forEach((w,i)=>{
+    html+=`<span class="word-chip" data-word="${w}" id="chip_${i}" onclick="fillBlank(this)">${w}</span>`;
+  });
+  html+='</div>';
+  // Build text with blank selects
+  let txt = q3.text;
+  const blanksHtml = q3.text.replace(/\(\d+\)_____/g,(match)=>{
+    const num = match.match(/\d+/)[0];
+    return `<select class="blank-select" id="blank_${num}" data-num="${num}" onchange="onBlankChange(this)"><option value="">_____</option>${q3.wordBank.map(w=>`<option value="${w}">${w}</option>`).join('')}</select>`;
+  });
+  html+=`<div class="q3-text" id="q3text">${blanksHtml}</div>`;
+  html+=`<div style="font-size:.75rem;color:#94a3b8;margin-top:8px">First sentence is given in full – use the word bank to complete blanks (1)–(4)</div>`;
+  return html;
+}
+
+function renderRewrite(item,id,num){
+  return `
+  <div class="rw-item">
+    <div class="rw-original">${num}. ${item.orig}</div>
+    <div class="rw-bracket">Use: ${item.bracket}</div>
+    <input type="text" class="rw-input" id="rw_${id}" placeholder="Rewrite the sentence here...">
+    <button class="reveal-btn" style="margin-top:6px" onclick="document.getElementById('rwa_${id}').classList.add('show')">Show Answer</button>
+    <div class="rw-ans" id="rwa_${id}"><strong>✅ Model Answer:</strong>${item.ans}</div>
+    <div class="marks-input">
+      <span class="mi-label">Self-mark:</span>
+      ${['0','1'].map(v=>`<button class="mi-btn" onclick="setSelfMark('rw_${id}',${Number(v)},this)">${v}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderDialog(q7){
+  let html = `<div class="dialog-box">`;
+  html += `<div class="dialog-context">📋 Situation: ${q7.context}</div>`;
+  q7.lines.forEach(line=>{
+    if(line.blank){
+      html+=`
+      <div class="d-line">
+        <div class="d-speaker">${line.sp}:</div>
+        <div class="d-content">
+          <span style="font-size:.74rem;color:#94a3b8;font-style:italic">(${line.hint})</span>
+          <input type="text" class="d-blank-input" id="dblank_${line.num}" placeholder="Write ${line.sp}'s response (${line.num})...">
+          <div class="d-ans-reveal" id="dans_${line.num}"><strong>✅ Model Answer:</strong> ${line.ans}</div>
+        </div>
+      </div>`;
+    } else if(line.inlineNum){
+      const parts = line.txt.split(`(${line.inlineNum})_____`);
+      html+=`
+      <div class="d-line">
+        <div class="d-speaker">${line.sp}:</div>
+        <div class="d-content">${parts[0]}<input type="text" class="d-inline-blank" id="dinline_${line.inlineNum}" placeholder="(${line.inlineNum})" size="12">
+        <div class="d-ans-reveal" id="dans_${line.inlineNum}"><strong>✅ Model Answer:</strong> ${line.inlineAns}</div>
+        ${parts[1]||''}</div>
+      </div>`;
+    } else {
+      html+=`
+      <div class="d-line">
+        <div class="d-speaker">${line.sp}:</div>
+        <div class="d-content">${line.txt}</div>
+      </div>`;
+    }
+  });
+  html+=`</div>`;
+  html+=`<div style="font-size:.75rem;color:#94a3b8;margin-top:4px">Complete the 4 missing parts (2 stimuli + 2 responses). First sentence is given in full. ½ mark each.</div>`;
+  html+=`<div class="marks-input" style="margin-top:8px">
+    <span class="mi-label">Self-mark (total /2):</span>
+    ${['0','0.5','1','1.5','2'].map(v=>`<button class="mi-btn" onclick="setSelfMark('q7_total',${Number(v)},this)">${v}</button>`).join('')}
+  </div>`;
+  return html;
+}
+
+function renderEssay(q8){
+  return `
+  <div class="essay-box">
+    <div style="font-weight:700;font-size:.9rem;color:#1a1a2e;margin-bottom:10px">📝 ${q8.topic}</div>
+    <textarea class="open-ta" id="essay_ta" placeholder="Write your text here (about 100 words)..." rows="7" oninput="updateWordCount(this)"></textarea>
+    <div class="word-counter low" id="word-counter">0 / 100 words</div>
+    <div class="rubric" style="margin-top:12px">
+      <div class="rubric-item"><span>1 Mark</span>Relevance of ideas</div>
+      <div class="rubric-item"><span>1 Mark</span>Vocabulary &amp; spelling</div>
+      <div class="rubric-item"><span>1 Mark</span>Grammar accuracy</div>
+      <div class="rubric-item"><span>1 Mark</span>Punctuation</div>
+    </div>
+    <button class="reveal-btn" style="margin-top:10px" onclick="document.getElementById('essay_ans').classList.add('show')">Show Model Answer</button>
+    <div class="model-ans-box" id="essay_ans" style="white-space:pre-line">
+      <strong>✅ Model Answer</strong>${q8.ans}
+    </div>
+    <div class="marks-input" style="margin-top:8px">
+      <span class="mi-label">Self-mark /4:</span>
+      ${['0','1','2','3','4'].map(v=>`<button class="mi-btn" onclick="setSelfMark('q8',${Number(v)},this)">${v}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════
+//  INTERACTIONS
+// ═══════════════════════════════════════════════
+function selectOpt(btn, id){
+  if(examSubmitted) return;
+  const grid = btn.closest('[data-id]');
+  grid.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function selectTF(btn, id){
+  if(examSubmitted) return;
+  const row = btn.closest('.tf-item');
+  row.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function revealAns(id){
+  document.getElementById('ma_'+id).classList.add('show');
+}
+
+function setSelfMark(id, val, btn){
+  const container = btn.closest('.marks-input');
+  container.querySelectorAll('.mi-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const oldVal = selfScores[id]||0;
+  selfScore -= oldVal;
+  selfScore += val;
+  selfScores[id]=val;
+  updateLiveScore();
+}
+
+function updateLiveScore(){
+  const total = autoScore + selfScore;
+}
+
+function updateWordCount(ta){
+  const words = ta.value.trim().split(/\s+/).filter(w=>w.length>0).length;
+  const el = document.getElementById('word-counter');
+  el.textContent = words + ' / 100 words';
+  el.className = 'word-counter ' + (words>=90?'ok':'low');
+}
+
+function fillBlank(chip){
+  if(examSubmitted) return;
+  if(chip.classList.contains('used')) return;
+  // find first empty blank
+  const selects = document.querySelectorAll('.blank-select');
+  for(let s of selects){
+    if(!s.value){
+      s.value = chip.dataset.word;
+      s.classList.add('filled');
+      chip.classList.add('used');
+      return;
+    }
+  }
+}
+
+function onBlankChange(sel){
+  if(sel.value) sel.classList.add('filled');
+  else sel.classList.remove('filled');
+}
+
+function bindWordBank(){
+  // nothing extra needed
+}
+
+// ═══════════════════════════════════════════════
+//  SUBMIT EXAM
+// ═══════════════════════════════════════════════
+function submitExam(){
+  examSubmitted = true;
+  autoScore = 0;
+
+  const m = currentModel;
+
+  // Score Q1a
+  m.q1a.forEach((q,i)=>{
+    scoreGrid(`q1a_${i}`, q.ans, 1);
+  });
+
+  // Score Q2
+  m.q2.forEach((q,i)=>{
+    scoreGrid(`q2_${i}`, q.ans, 0.5);
+  });
+
+  // Score Q3
+  if(m.q3 && m.q3.blanks){
+    let q3score = 0;
+    m.q3.blanks.forEach((ans,i)=>{
+      const sel = document.getElementById(`blank_${i+1}`);
+      if(sel){
+        if(sel.value.toLowerCase()===ans.toLowerCase()){
+          sel.classList.add('correct-fill'); autoScore+=0.5; q3score+=0.5;
+        } else {
+          sel.classList.add('wrong-fill');
+          const hint = document.createElement('div');
+          hint.style.cssText='font-size:.74rem;color:#16a34a;font-weight:700;margin-top:3px';
+          hint.textContent='✅ Correct: '+ans;
+          sel.parentNode.insertBefore(hint, sel.nextSibling);
+        }
+        sel.disabled=true;
+      }
+    });
+    sectionAutoScores.q3 = q3score;
+  }
+
+  // Score Q4 MCQ
+  m.q4.mcq.forEach((q,i)=>{
+    scoreGrid(`q4m_${i}`, q.ans, 0.5);
+  });
+
+  // Score Q5 TF
+  m.q5tf.forEach((item,i)=>{
+    const row = document.querySelector(`[data-id="q5tf_${i}"]`);
+    if(row){
+      const selBtn = row.querySelector('.tf-btn.selected');
+      const correct = String(item.ans);
+      row.querySelectorAll('.tf-btn').forEach(b=>{
+        const bval = b.dataset.val;
+        if(bval===correct) b.classList.add(selBtn&&selBtn.dataset.val===correct?'correct':'show-correct');
+        if(b.classList.contains('selected')&&b.dataset.val!==correct) b.classList.add('wrong');
+        b.classList.add('locked');
+      });
+      if(selBtn&&selBtn.dataset.val===correct) autoScore+=0.5;
+    }
+  });
+
+  // Lock all options
+  sectionAutoScores.q5tf = Math.min(2, m.q5tf.reduce((acc,item,i)=>{
+    const row=document.querySelector('[data-id="q5tf_'+i+'"]');
+    if(row){ const sel=row.querySelector('.tf-btn.selected'); return acc+(sel&&sel.dataset.val===String(item.ans)?0.5:0); } return acc;},0));
+
+  document.querySelectorAll('.opt-btn').forEach(b=>b.classList.add('locked'));
+  document.querySelectorAll('.blank-select').forEach(s=>s.disabled=true);
+
+  // Reveal all model answers for open-ended
+  document.querySelectorAll('.model-ans-box').forEach(el=>el.classList.add('show'));
+  document.querySelectorAll('.rw-ans').forEach(el=>el.classList.add('show'));
+  document.querySelectorAll('.d-ans-reveal').forEach(el=>el.classList.add('show'));
+
+  // Track section scores
+  sectionAutoScores.q1a = Math.min(2, m.q1a.reduce((acc,_,i)=>{ 
+    const g=document.querySelector('[data-id="q1a_'+i+'"]'); 
+    if(g){ const c=g.querySelector('.correct'); return acc+(c?1:0); } return acc; },0));
+  sectionAutoScores.q2 = Math.min(2, m.q2.reduce((acc,_,i)=>{ 
+    const g=document.querySelector('[data-id="q2_'+i+'"]'); 
+    if(g){ const c=g.querySelector('.correct'); return acc+(c?0.5:0); } return acc; },0));
+  sectionAutoScores.q4m = Math.min(1, m.q4.mcq.reduce((acc,_,i)=>{ 
+    const g=document.querySelector('[data-id="q4m_'+i+'"]'); 
+    if(g){ const c=g.querySelector('.correct'); return acc+(c?0.5:0); } return acc; },0));
+
+  // Show results
+  showResults();
+
+  document.getElementById('submit-btn').disabled=true;
+  document.getElementById('submit-btn').textContent='✅ Submitted!';
+
+  window.scrollTo({top:document.getElementById('results-panel').offsetTop-100,behavior:'smooth'});
+}
+
+function scoreGrid(id, correctIdx, marks){
+  const grid = document.querySelector(`[data-id="${id}"]`);
+  if(!grid) return;
+  const selBtn = grid.querySelector('.opt-btn.selected');
+  const selectedIdx = selBtn ? parseInt(selBtn.dataset.opt) : -1;
+  grid.querySelectorAll('.opt-btn').forEach(b=>{
+    b.classList.add('locked');
+    if(parseInt(b.dataset.opt)===correctIdx){
+      b.classList.add(selectedIdx===correctIdx?'correct':'show-correct');
+    }
+    if(b.classList.contains('selected')&&parseInt(b.dataset.opt)!==correctIdx){
+      b.classList.add('wrong');
+    }
+  });
+  if(selectedIdx===correctIdx) autoScore+=marks;
+}
+
+// ═══════════════════════════════════════════════
+//  SHOW RESULTS
+// ═══════════════════════════════════════════════
+function showResults(){
+  const panel = document.getElementById('results-panel');
+  panel.style.display='block';
+
+  const maxAuto = 2+2+2+1+2; // q1a+q2+q3+q4mcq+q5tf = 9
+  const maxManual = 3+6+2+4+2+4; // q1b+q4open+q5open+q6+q7+q8 = 21
+  const totalScore = autoScore + selfScore;
+  const maxTotal = 30;
+  const pct = Math.round(totalScore/maxTotal*100);
+
+  const grade = pct>=90?'Excellent 🏆':pct>=80?'Very Good 🌟':pct>=65?'Good 👍':pct>=50?'Pass ✔':'Needs Work 📚';
+  const stars = pct>=90?'⭐⭐⭐⭐⭐':pct>=75?'⭐⭐⭐⭐':pct>=60?'⭐⭐⭐':pct>=40?'⭐⭐':'⭐';
+
+  panel.innerHTML=`
+  <div style="padding:20px">
+  <div class="score-summary">
+    <div class="ss-big">${totalScore.toFixed(1)}</div>
+    <div class="ss-of">out of ${maxTotal} marks</div>
+    <div class="ss-auto">
+      Auto-scored: ${autoScore.toFixed(1)} / ${maxAuto} &nbsp;|&nbsp;
+      Self-marked: ${selfScore.toFixed(1)} / ${maxManual}
+    </div>
+    <div class="ss-grade">${grade}</div>
+    <div class="ss-stars">${stars}</div>
+  </div>
+
+  <div class="score-breakdown">
+    <div class="sb-item"><div class="num">${(sectionAutoScores.q1a||0).toFixed(1)}/2</div><div class="lbl">Q1.a Listening MCQ</div></div>
+    <div class="sb-item"><div class="num">__/3</div><div class="lbl">Q1.b Listening Open</div></div>
+    <div class="sb-item"><div class="num">${(sectionAutoScores.q2||0).toFixed(1)}/2</div><div class="lbl">Q2 Vocabulary MCQ</div></div>
+    <div class="sb-item"><div class="num">${(sectionAutoScores.q3||0).toFixed(1)}/2</div><div class="lbl">Q3 Word Completion</div></div>
+    <div class="sb-item"><div class="num">${(sectionAutoScores.q4m||0).toFixed(1)}/1 + open</div><div class="lbl">Q4 Reading (1 auto + 6 self)</div></div>
+    <div class="sb-item"><div class="num">${(sectionAutoScores.q5tf||0).toFixed(1)}/2 + open</div><div class="lbl">Q5 Story (2 auto + 2 self)</div></div>
+    <div class="sb-item"><div class="num">__/4</div><div class="lbl">Q6 Rewrite</div></div>
+    <div class="sb-item"><div class="num">__/2</div><div class="lbl">Q7 Dialog</div></div>
+    <div class="sb-item"><div class="num">__/4</div><div class="lbl">Q8 Essay</div></div>
+  </div>
+
+  <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.82rem;color:#0c4a6e;line-height:1.7">
+    <strong>ℹ️ Note:</strong> Open-ended questions (Q1b, Q4b, Q5b, Q6, Q7, Q8) require you to compare with model answers and 
+    self-mark using the buttons next to each question. Use your self-marks to complete the breakdown above.
+  </div>
+
+  <div class="results-btns">
+    <button class="r-btn r-btn-celebrate" onclick="doConfetti()">🎊 Celebrate!</button>
+    <button class="r-btn r-btn-new" onclick="goWelcome()">📝 Try Another Model</button>
+    <button class="r-btn r-btn-retry" onclick="retryExam()">🔄 Retry This Model</button>
+  </div>
+  </div>`;
+
+  if(pct>=70) doConfetti();
+}
+
+function goWelcome(){
+  document.getElementById('exam-screen').style.display='none';
+  document.getElementById('welcome').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function retryExam(){
+  startExam(currentModel.id);
+}
+
+// ═══════════════════════════════════════════════
+//  CONFETTI
+// ═══════════════════════════════════════════════
+function doConfetti(){
+  const cv=document.getElementById('cnv');
+  cv.style.display='block';
+  const ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  const cols=['#1a1a2e','#fbbf24','#16a34a','#3b82f6','#f97316','#8b5cf6','#06b6d4','#e11d48'];
+  const ps=Array.from({length:180},()=>({
+    x:Math.random()*cv.width, y:-30-Math.random()*cv.height*.4,
+    w:6+Math.random()*10, h:4+Math.random()*7,
+    c:cols[Math.floor(Math.random()*cols.length)],
+    s:1.5+Math.random()*3.5, r:Math.random()*360, rs:(Math.random()-.5)*7
+  }));
+  let fr=0;
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.globalAlpha=.88;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      p.y+=p.s; p.x+=Math.sin(fr/25+p.r)*.4; p.r+=p.rs;
+      if(p.y>cv.height+20) p.y=-20;
+    });
+    if(++fr<360) requestAnimationFrame(draw);
+    else{ ctx.clearRect(0,0,cv.width,cv.height); cv.style.display='none'; }
+  })();
+}
+
+// ── INIT ──
+buildWelcome();
+</script>
+</body>
+</html>

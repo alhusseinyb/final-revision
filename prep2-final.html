@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>English Prep 2 – Term 2 | Final Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#f5f6fa;color:#1a1d2e;
+  min-height:100vh;overflow-x:hidden;
+}
+
+/* ── LAYOUT ───────────────────────────────── */
+#app{max-width:720px;margin:0 auto;padding:0 16px 40px;position:relative}
+
+/* ── HEADER ───────────────────────────────── */
+.top-bar{
+  background:#1a1d2e;color:#fff;
+  padding:18px 20px;margin:0 -16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.top-title{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;color:#fff}
+.top-sub{font-size:.75rem;color:#94a3b8;margin-top:2px}
+.top-score-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.top-score{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:#fbbf24}
+.top-score-of{font-size:.78rem;color:#94a3b8;font-weight:600}
+
+/* ── PROGRESS BAR ─────────────────────────── */
+.prog-bar-wrap{height:6px;background:#e2e8f0;margin:0 -16px 20px;overflow:hidden}
+.prog-bar-fill{height:100%;background:#1a1d2e;transition:width .5s ease;width:0%}
+
+/* ── SECTION NAV (breadcrumb) ─────────────── */
+.sec-nav{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:20px;flex-wrap:wrap;
+}
+.sec-nav-item{
+  width:30px;height:6px;border-radius:3px;background:#e2e8f0;
+  transition:background .3s,width .3s;cursor:pointer;
+}
+.sec-nav-item.active{background:#1a1d2e;width:44px}
+.sec-nav-item.done{background:#22c55e}
+
+/* ── SCREEN (one per section) ─────────────── */
+.screen{display:none;animation:slideIn .35s cubic-bezier(.4,0,.2,1)}
+.screen.visible{display:block}
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(28px)}
+  to{opacity:1;transform:none}
+}
+.screen.slide-back{animation:slideBack .35s cubic-bezier(.4,0,.2,1)}
+@keyframes slideBack{
+  from{opacity:0;transform:translateX(-28px)}
+  to{opacity:1;transform:none}
+}
+
+/* ── CARD ─────────────────────────────────── */
+.card{
+  background:#fff;border-radius:16px;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);
+  padding:24px;margin-bottom:16px;
+  border-top:4px solid #1a1d2e;
+}
+.card-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;background:#1a1d2e;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.card-title{font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:800;color:#1a1d2e;line-height:1.3}
+.card-meta{font-size:.72rem;color:#64748b;font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.divider{height:1px;background:#f1f5f9;margin:0 0 18px}
+
+/* ── GRAMMAR TIP ──────────────────────────── */
+.tip{
+  background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #1a1d2e;
+  border-radius:8px;padding:13px 16px;margin-bottom:18px;
+  font-size:.83rem;line-height:1.75;color:#334155;
+}
+.tip h4{font-family:'Sora',sans-serif;font-size:.88rem;font-weight:800;color:#1a1d2e;margin-bottom:7px}
+.tip strong{color:#1a1d2e;font-weight:700}
+.tip em{color:#0f766e;font-style:normal;font-weight:600}
+
+/* ── PASSAGE ──────────────────────────────── */
+.passage{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  padding:14px 18px;margin-bottom:18px;font-size:.86rem;line-height:1.85;color:#374151;
+}
+.passage-title{font-family:'Sora',sans-serif;font-size:.85rem;font-weight:800;color:#0f766e;margin-bottom:8px}
+.passage strong{color:#1a1d2e;font-weight:700}
+
+/* ── QUESTION ─────────────────────────────── */
+.q-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #f1f5f9}
+.q-block:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q-text{font-size:.9rem;font-weight:600;color:#1a1d2e;margin-bottom:11px;line-height:1.55;display:flex;align-items:flex-start;gap:9px}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:24px;border-radius:6px;
+  background:#1a1d2e;color:#fff;
+  font-family:'Sora',sans-serif;font-size:.72rem;font-weight:800;flex-shrink:0;margin-top:1px;
+}
+.q-context{
+  background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;
+  padding:9px 13px;margin-bottom:10px;font-size:.83rem;color:#166534;font-weight:500;line-height:1.5;
+}
+
+/* ── OPTIONS ──────────────────────────────── */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.options.one-col{grid-template-columns:1fr}
+@media(max-width:460px){.options{grid-template-columns:1fr}}
+
+.opt{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 13px;border-radius:10px;
+  border:1.5px solid #e2e8f0;background:#fff;
+  cursor:pointer;font-size:.84rem;font-weight:500;color:#374151;
+  transition:border-color .15s,background .15s,transform .15s;
+  user-select:none;line-height:1.4;
+}
+.opt:hover:not(.locked){
+  border-color:#64748b;background:#f8fafc;
+  transform:translateY(-1px);
+}
+.opt.selected{border-color:#1a1d2e;background:#f1f5f9;color:#1a1d2e;font-weight:600}
+.opt.correct{border-color:#16a34a!important;background:#f0fdf4!important;color:#166534!important;font-weight:700}
+.opt.wrong{border-color:#dc2626!important;background:#fef2f2!important;color:#991b1b!important}
+.opt.show-correct{border-color:#16a34a!important;background:#f0fdf4!important;color:#15803d!important;opacity:.8}
+
+.opt-letter{
+  width:24px;height:24px;border-radius:6px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-size:.72rem;font-weight:800;
+  background:#f1f5f9;color:#64748b;
+  transition:background .15s,color .15s;
+}
+.opt.selected .opt-letter{background:#1a1d2e;color:#fff}
+.opt.correct .opt-letter{background:#16a34a;color:#fff}
+.opt.wrong .opt-letter{background:#dc2626;color:#fff}
+.opt.show-correct .opt-letter{background:#16a34a;color:#fff}
+
+/* ── TRUE/FALSE ───────────────────────────── */
+.tf-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 0;border-bottom:1px solid #f1f5f9;
+}
+.tf-row:last-child{border-bottom:none}
+.tf-text{flex:1;font-size:.86rem;font-weight:500;color:#374151;line-height:1.5;padding-top:3px}
+.tf-text .q-num{margin-top:0}
+.tf-btns{display:flex;gap:7px;flex-shrink:0}
+.tf-btn{
+  padding:6px 16px;border-radius:8px;border:1.5px solid #e2e8f0;
+  cursor:pointer;font-weight:700;font-size:.79rem;background:#fff;
+  transition:all .15s;color:#64748b;
+}
+.tf-btn:hover:not(.locked){border-color:#64748b;background:#f8fafc}
+.tf-btn.selected{border-color:#1a1d2e;background:#1a1d2e;color:#fff}
+.tf-btn.correct{border-color:#16a34a!important;background:#16a34a!important;color:#fff!important}
+.tf-btn.wrong{border-color:#dc2626!important;background:#fef2f2!important;color:#dc2626!important}
+.tf-btn.show-correct{border-color:#16a34a!important;background:#f0fdf4!important;color:#16a34a!important;opacity:.8}
+
+/* ── RESULT BANNER ────────────────────────── */
+.result-banner{
+  display:none;margin-top:16px;padding:14px 18px;border-radius:10px;
+  text-align:center;border:1px solid #e2e8f0;background:#f8fafc;
+}
+.result-banner.show{display:block}
+.result-score{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800}
+.result-label{font-size:.82rem;color:#64748b;font-weight:600;margin-top:3px}
+.result-stars{font-size:1.4rem;margin-top:5px}
+
+/* ── CHECK BUTTON ─────────────────────────── */
+.check-btn{
+  display:block;width:100%;margin-top:20px;padding:13px;
+  background:#1a1d2e;color:#fff;border:none;border-radius:12px;
+  font-family:'Sora',sans-serif;font-size:.95rem;font-weight:800;
+  cursor:pointer;letter-spacing:.02em;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 2px 8px rgba(26,29,46,.2);
+}
+.check-btn:hover:not(:disabled){background:#0f1120;transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,29,46,.28)}
+.check-btn:active{transform:scale(.98)}
+.check-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.check-btn.checked{background:#16a34a!important}
+.req-note{text-align:center;color:#dc2626;font-size:.78rem;font-weight:700;margin-top:8px;display:none}
+
+/* ── NAV BUTTONS ──────────────────────────── */
+.nav-row{display:flex;gap:10px;margin-top:18px}
+.nav-btn{
+  flex:1;padding:12px;border-radius:12px;border:1.5px solid #e2e8f0;
+  font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700;
+  cursor:pointer;background:#fff;color:#1a1d2e;
+  transition:all .2s;
+}
+.nav-btn:hover{border-color:#1a1d2e;background:#f8fafc}
+.nav-btn.primary{background:#1a1d2e;color:#fff;border-color:#1a1d2e}
+.nav-btn.primary:hover{background:#0f1120}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ── WELCOME SCREEN ───────────────────────── */
+#screen-welcome .hero{
+  text-align:center;padding:32px 20px 28px;
+}
+.hero-icon{font-size:3.5rem;margin-bottom:12px}
+.hero-title{font-family:'Sora',sans-serif;font-size:1.7rem;font-weight:800;color:#1a1d2e;line-height:1.2}
+.hero-sub{color:#64748b;font-size:.9rem;margin-top:8px;line-height:1.6}
+.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 24px}
+.unit-chip{
+  padding:12px 14px;border-radius:10px;border:1.5px solid #e2e8f0;
+  font-size:.8rem;font-weight:600;color:#374151;text-align:left;
+  background:#f8fafc;line-height:1.4;
+}
+.unit-chip strong{display:block;font-family:'Sora',sans-serif;font-weight:800;color:#1a1d2e;font-size:.82rem;margin-bottom:2px}
+.start-btn{
+  display:block;width:100%;padding:15px;
+  background:#1a1d2e;color:#fff;border:none;border-radius:12px;
+  font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;
+  cursor:pointer;letter-spacing:.03em;
+  box-shadow:0 4px 18px rgba(26,29,46,.25);
+  transition:all .2s;
+}
+.start-btn:hover{background:#0f1120;transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,29,46,.3)}
+.total-info{text-align:center;color:#94a3b8;font-size:.78rem;font-weight:600;margin-top:10px}
+
+/* ── FINAL SCREEN ─────────────────────────── */
+#screen-final{text-align:center;padding:10px 0 30px}
+.final-icon{font-size:4rem;margin-bottom:12px}
+.final-title{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;color:#1a1d2e}
+.final-box{
+  background:#fff;border-radius:16px;padding:28px;margin:20px 0;
+  box-shadow:0 2px 16px rgba(0,0,0,.08);border:2px solid #1a1d2e;
+}
+.final-big{font-family:'Sora',sans-serif;font-size:4rem;font-weight:800;color:#1a1d2e;line-height:1}
+.final-of{font-size:1.1rem;color:#64748b;font-weight:600;margin-top:4px}
+.final-pct{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700;color:#0f766e;margin-top:6px}
+.final-grade{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:800;margin-top:10px;color:#1a1d2e}
+.final-stars{font-size:1.8rem;margin-top:6px}
+.breakdown{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:18px 0}
+.bk{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 8px;text-align:center;font-size:.74rem;font-weight:600;color:#64748b}
+.bk span{display:block;font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;color:#1a1d2e;margin-bottom:3px}
+.bk.good span{color:#16a34a}
+.bk.mid span{color:#d97706}
+.bk.low span{color:#dc2626}
+.final-btns{display:flex;gap:10px;margin-top:10px}
+.final-btn{
+  flex:1;padding:13px;border-radius:12px;border:none;
+  font-family:'Sora',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .2s;
+}
+.final-btn:hover{transform:translateY(-2px)}
+.btn-celebrate{background:#fbbf24;color:#1a1d2e}
+.btn-retry{background:#1a1d2e;color:#fff}
+
+/* ── FOOTER ───────────────────────────────── */
+footer{
+  background:#1a1d2e;color:#94a3b8;
+  padding:22px 20px;margin:30px -16px -40px;
+  text-align:center;
+}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px}
+.fl{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 18px;border-radius:20px;
+  text-decoration:none;font-weight:700;font-size:.8rem;
+  transition:opacity .2s;
+}
+.fl:hover{opacity:.85}
+.fl-ac{background:#fff;color:#1a1d2e}
+.fl-fb{background:#1877f2;color:#fff}
+.fl-wa{background:#25d366;color:#fff}
+.footer-msg{font-size:.76rem;line-height:1.7;color:#64748b}
+.footer-msg strong{color:#fbbf24}
+
+/* ── CONFETTI ─────────────────────────────── */
+#cnv{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+</style>
+</head>
+<body>
+<canvas id="cnv"></canvas>
+
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div>
+      <div class="top-title">📘 English Prep 2 – Term 2</div>
+      <div class="top-sub">Final Revision • 2025–2026 • Units 7–12</div>
+    </div>
+    <div class="top-score-wrap">
+      <div>
+        <div class="top-score" id="live-score">0</div>
+        <div class="top-score-of">/ <span id="live-total">0</span> pts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="prog-bar-wrap"><div class="prog-bar-fill" id="prog-fill"></div></div>
+
+  <!-- SECTION NAV DOTS -->
+  <div class="sec-nav" id="sec-nav"></div>
+
+  <!-- ══════════════════════════════════════════
+       WELCOME SCREEN
+  ══════════════════════════════════════════ -->
+  <div class="screen visible" id="screen-welcome">
+    <div class="card">
+      <div class="hero">
+        <div class="hero-icon">📘</div>
+        <div class="hero-title">Final Revision<br>Prep 2 – Term 2</div>
+        <div class="hero-sub">12 sections • 108 questions • All units covered<br>Answer each section fully, then tap Check.</div>
+      </div>
+      <div class="unit-grid">
+        <div class="unit-chip"><strong>Unit 7</strong>My School Life<br><small style="color:#94a3b8">Imperatives & Should</small></div>
+        <div class="unit-chip"><strong>Unit 8</strong>Learn Smart<br><small style="color:#94a3b8">Contrast Connectors</small></div>
+        <div class="unit-chip"><strong>Unit 9</strong>Jobs & Skills<br><small style="color:#94a3b8">Cause & Effect</small></div>
+        <div class="unit-chip"><strong>Unit 10</strong>Storytelling<br><small style="color:#94a3b8">Past Perfect</small></div>
+        <div class="unit-chip"><strong>Unit 11</strong>Life in the Desert<br><small style="color:#94a3b8">Past Simple/Cont.</small></div>
+        <div class="unit-chip"><strong>Unit 12</strong>Our Incredible Earth<br><small style="color:#94a3b8">Present Perfect</small></div>
+      </div>
+      <button class="start-btn" onclick="startQuiz()">🚀 Start Revision</button>
+      <div class="total-info">104 questions across 12 sections</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — Vocabulary: School Life (Unit 7)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-1">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🏫</div>
+        <div>
+          <div class="card-title">Section 1 – Vocabulary: School Life</div>
+          <div class="card-meta">Unit 7 • rules, dress code, hallway, behavior, forbidden • 8 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">1</span>What does <strong>"forbidden"</strong> mean?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>comfortable and relaxed</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>long and narrow</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>not allowed by rules or law</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>organized and tidy</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">2</span>What does <strong>"hallway"</strong> mean?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>a long narrow passage in a building</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>a type of school rule</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>the way someone dresses</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>a comfortable sports shoe</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">3</span>The <strong>"dress code"</strong> at school means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>rules about behavior in class</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>a secret student language</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>rules for the library</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>rules about what clothes to wear</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">4</span>What does <strong>"behavior"</strong> mean?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>a special school uniform</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>the way someone acts</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>comfortable sports shoes</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>a school silence rule</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">5</span>"Working <strong>smoothly</strong> in a team" means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>slowly and carefully</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>loudly and confidently</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>without problems or difficulties</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>in a shy and quiet way</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">6</span><strong>"Self-control"</strong> in class means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>controlling your own behavior and emotions</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>knowing how to control technology</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>telling others what to do</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>being the best student in class</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">7</span>Eating or drinking inside classrooms is ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>hallway</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>smoothly</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>organized</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>forbidden</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">8</span>"Sneakers" are ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>students who cheat in exams</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>comfortable shoes for sports or walking</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>school rules about speaking</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>a type of school corridor</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-1">⚠️ Please answer all 8 questions first!</div>
+      <button class="check-btn" id="chk-1" onclick="checkSection(1)">✅ Check Answers</button>
+      <div class="result-banner" id="res-1"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)" disabled>← Back</button>
+      <button class="nav-btn primary" id="next-1" onclick="goTo(1)" disabled>Next Section →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — Grammar: Imperatives & Should
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📏</div>
+        <div>
+          <div class="card-title">Section 2 – Grammar: Imperatives &amp; Should</div>
+          <div class="card-meta">Unit 7 • commands, instructions, advice • 9 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="tip">
+        <h4>💡 Grammar Tip</h4>
+        <strong>Imperatives</strong> = base form (no subject) → orders, instructions, advice<br>
+        <em>Positive:</em> "Wake up early." / "Listen carefully." / "Do your homework."<br>
+        <em>Negative:</em> <strong>Don't</strong> + base verb → "Don't run." / "Don't talk."<br>
+        <strong>Should</strong> = good advice → "You <strong>should</strong> eat breakfast."<br>
+        <strong>Shouldn't</strong> = bad idea → "You <strong>shouldn't</strong> talk in class."
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">1</span>"___ up early so you aren't late for school." (Wake)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Wakes</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Wake</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Waking</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>To wake</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">2</span>"___ your notes on the bus." (negative imperative – forget)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Not forget</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Doesn't forget</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Don't forget</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Forget not</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">3</span>Which sentence uses a CORRECT imperative?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Listen carefully to your teacher.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>You listen carefully to your teacher.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Listening carefully to your teacher.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Listens carefully to your teacher.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">4</span>You ___ eat breakfast before school. (good advice)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>shouldn't</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>don't</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>mustn't</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>should</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">5</span>Students ___ talk loudly during class time. (bad idea)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>should</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>shouldn't</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>don't</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>must</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">6</span>Which is the correct NEGATIVE imperative?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Not run in the hallway.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Doesn't run in the hallway.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Don't run in the hallway.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Running not in the hallway.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">7</span>We use "should" to give ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>advice or suggestions</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>strict orders</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>past descriptions</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>future questions</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">8</span>"___ your homework every day." Which is correct?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Doing</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Does</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Did</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Do</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">9</span>You ___ ask the teacher if you don't understand something.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>should</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>shouldn't</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>don't</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>won't</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-2">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-2" onclick="checkSection(2)">✅ Check Answers</button>
+      <div class="result-banner" id="res-2"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-2" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — Vocabulary: Units 8 & 9
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🎮</div>
+        <div>
+          <div class="card-title">Section 3 – Vocabulary: Learning &amp; Careers</div>
+          <div class="card-meta">Units 8–9 • concentration, mental, experts, motivation, satisfaction… • 9 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">1</span><strong>"Concentration"</strong> means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>focusing your mind on one thing</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>putting things together</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>not confident to talk to others</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>related to the body</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">2</span><strong>"Mental"</strong> means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>physical and sporty</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>to take part in an activity</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>related to the mind or thinking</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>to put things together</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">3</span>Scientists and researchers are called <strong>"experts"</strong> because they ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>are shy and quiet</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>always use technology</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>are good at sports</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>know a lot about something</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">4</span>"She is so ___ that she can't speak in front of strangers."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>effective</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>shy</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>interactive</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>mental</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">5</span><strong>"Motivation"</strong> means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>feeling sad about a bad result</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>feeling worried or under pressure</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>feeling happy about success</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>what pushes you to do something and keeps you going</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">6</span><strong>"Satisfaction"</strong> means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>feeling happy and proud of what you did</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>feeling nervous before a job interview</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>giving up when things are difficult</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>working too many hours</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">7</span>Choosing the wrong career can cause <strong>"disappointment"</strong> = ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>a feeling of great excitement</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>a feeling of pride</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>a feeling of sadness and dissatisfaction</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>a feeling of surprise</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">8</span>The best learning games ___ fun with education.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>combine</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>participate</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>emphasize</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>discover</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">9</span>Games make skill development <strong>"effective"</strong> = ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>boring and difficult</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>producing good results; working well</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>very long and confusing</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>related to technology only</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-3">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-3" onclick="checkSection(3)">✅ Check Answers</button>
+      <div class="result-banner" id="res-3"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-3" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — Grammar: Contrast Connectors (Unit 8)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-4">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔗</div>
+        <div>
+          <div class="card-title">Section 4 – Grammar: Contrast Connectors</div>
+          <div class="card-meta">Unit 8 • but / however / while • 8 Q</div>
+        </div>
+      </div><div class="divider"></div>
+      <div class="tip">
+        <h4>💡 Grammar Tip – Contrast Connectors</h4>
+        <strong>but</strong> = between two clauses in ONE sentence → "Games are fun, <em>but</em> they should be educational."<br>
+        <strong>However,</strong> = starts a NEW sentence + comma → "Students love games. <em>However,</em> not all games help learning."<br>
+        <strong>While / Although</strong> = start a sentence or come in the middle → "<em>While</em> technology helps, it can't replace teachers."
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">1</span>Educational games are effective, ___ they cost a lot of money.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>but</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>because</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>so</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>since</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">2</span>"Students enjoy interactive lessons. ___, some prefer traditional methods."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>But</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>While</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>However</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Because</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">3</span>___ technology helps learning, it can't replace good teachers.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>But</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>While</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>However</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>So</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">4</span>Which sentence is CORRECT?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Games are fun however they should be educational.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Students love games, however they can be distracting.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>However games are useful but not always.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Students love games. However, they can be distracting.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">5</span>"I love science, ___ my brother prefers arts."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>however</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>while</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>but</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>because</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">6</span>Which word shows contrast between two SIMULTANEOUS situations?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>because</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>while</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>so</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>therefore</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">7</span>Fun games take more time to prepare, ___ teachers see better results.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>so</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>however</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>since</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>but</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">8</span>Games improve memory. ___, not all games are educational.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>However</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>While</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>But</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>So</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-4">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-4" onclick="checkSection(4)">✅ Check Answers</button>
+      <div class="result-banner" id="res-4"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-4" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — Grammar: Cause & Effect (Unit 9)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-5">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔍</div>
+        <div>
+          <div class="card-title">Section 5 – Grammar: Cause &amp; Effect</div>
+          <div class="card-meta">Unit 9 • because / since / so / therefore / as a result • 8 Q</div>
+        </div>
+      </div><div class="divider"></div>
+      <div class="tip">
+        <h4>💡 Grammar Tip – Cause &amp; Effect</h4>
+        <strong>Show REASON (cause):</strong> <em>because, since</em> → "He stayed home <em>because</em> he was sick."<br>
+        <strong>Show RESULT (effect):</strong> <em>so, therefore, as a result</em> → "He was sick, <em>so</em> he stayed home."<br>
+        ⚠️ <strong>Never use "since" AND "so" together</strong> in the same sentence!
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">1</span>The bus was late, ___ we missed the class.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>because</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>so</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>but</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>while</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">2</span>She worked hard; ___, she got a promotion.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>therefore</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>since</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>however</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>while</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">3</span>I borrowed an umbrella ___ it was raining.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>so</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>therefore</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>because</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>but</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">4</span>Find the CORRECT version of: "Since it was raining, so they didn't go out."</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Since it was raining, but they didn't go out.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>So it was raining, since they didn't go out.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Since it was raining, therefore they didn't go out.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Since it was raining, they didn't go out.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">5</span>He didn't come to school. ___, we completed the project without him.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Because</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>As a result</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Since</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>While</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">6</span>Rewrite using (since): "He stayed home. He was ill."</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Since he was ill, he stayed home.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Since he stayed home, he was ill.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>He was ill, since he stayed home.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Since he was ill, so he stayed home.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">7</span>Choosing a wrong career causes <strong>"stress"</strong> = ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>feeling happy and relaxed</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>feeling proud of your work</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>feeling worried or under pressure</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>feeling motivated to work harder</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">8</span>"The streets were flooded; ___, people couldn't go to work."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>while</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>since</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>although</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>as a result</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-5">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-5" onclick="checkSection(5)">✅ Check Answers</button>
+      <div class="result-banner" id="res-5"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-5" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 6 — Grammar: Past Perfect (Unit 10)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-6">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⏳</div>
+        <div>
+          <div class="card-title">Section 6 – Grammar: Past Perfect</div>
+          <div class="card-meta">Unit 10 • had + past participle • before / after / by the time • 8 Q</div>
+        </div>
+      </div><div class="divider"></div>
+      <div class="tip">
+        <h4>💡 Grammar Tip – Past Perfect</h4>
+        <strong>Form:</strong> <em>had + past participle</em><br>
+        <strong>Use:</strong> an action that happened <strong>BEFORE</strong> another past action.<br>
+        "She <em>had finished</em> her homework before her friend arrived."<br>
+        <strong>Connectors:</strong> <em>before / after / by the time / because / when</em>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">1</span>By the time the police arrived, the thief ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>escaped</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>escapes</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>had escaped</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>has escaped</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">2</span>She was sad because she ___ the party.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>missed</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>had missed</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>has missed</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>miss</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">3</span>After we ___ dinner, we went for a walk.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>had eaten</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>ate</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>eat</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>have eaten</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">4</span>Combine using (after): "He finished work. He went to bed."</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>After he went to bed, he had finished his work.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>He went to bed after he finishes his work.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>After he had gone to bed, he finished his work.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>After he had finished his work, he went to bed.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">5</span>She was nervous because she never ___ (speak) in public before.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>spoke</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>had spoken</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>has spoken</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>speaks</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">6</span>By the time we ___ (arrive), the bus ___ (leave).</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>arrived / left</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>had arrived / had left</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>arrived / had left</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>had arrived / left</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">7</span>Combine using (because): "She studied hard. She passed the test."</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>She passed the test because she had studied hard.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Because she passed the test, she had studied hard.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>She studied hard because she had passed the test.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Because she had passed the test, she studied hard.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">8</span>Which sentence uses Past Perfect CORRECTLY?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>After they have eaten, they left the restaurant.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>By the time she came, I have finished my work.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>She had study for hours before the exam.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Before he arrived, she had already left.</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-6">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-6" onclick="checkSection(6)">✅ Check Answers</button>
+      <div class="result-banner" id="res-6"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-6" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 7 — Grammar: Past Simple & Continuous (Unit 11)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-7">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🏜️</div>
+        <div>
+          <div class="card-title">Section 7 – Grammar: Past Simple &amp; Past Continuous</div>
+          <div class="card-meta">Unit 11 • Life in the Desert • 9 Q</div>
+        </div>
+      </div><div class="divider"></div>
+      <div class="tip">
+        <h4>💡 Grammar Tip</h4>
+        <strong>Past Simple:</strong> Subject + <em>verb(-ed) / irregular form</em> → finished actions<br>
+        "The explorer <em>walked</em> across the desert."<br>
+        <strong>Past Continuous:</strong> Subject + <em>was/were + verb(-ing)</em> → action in progress<br>
+        "The sun <em>was shining</em> brightly." / "Camels <em>were walking</em> slowly."<br>
+        <strong>Combined:</strong> Past Continuous (background) + Past Simple (interruption)<br>
+        "<em>While</em> we were hiking, we <em>saw</em> a desert fox."
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">1</span>The Bedouins ___ across the desert when the storm began.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>were traveling</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>traveled</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>travel</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>have traveled</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">2</span>Yesterday, we ___ three different desert animals at the oasis.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>were seeing</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>saw</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>see</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>have seen</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">3</span>While the guide ___ about survival, I took notes.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>talked</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>was talking</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>talks</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>had talked</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">4</span>The temperature ___ to 49°C during our visit.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>rose</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>was rising</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>rises</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>risen</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">5</span>At 3 p.m., tourists ___ in the shade of their tent.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>rested</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>were resting</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>rest</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>had rested</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">6</span>Find the mistake: "I was watched TV when my mother came home."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>I was watching TV when my mother came home.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>I was watched TV when my mother was coming home.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>I watched TV while my mother was coming home.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>I was watching TV while my mother came home.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">7</span>While they ___ football, it started to rain.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>played</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>were playing</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>play</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>had played</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">8</span>Desert communities have learned to <strong>"adapt to"</strong> difficult conditions. This means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>change to fit new environments</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>bring water to land to help crops grow</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>save or protect natural resources</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>move from place to place with no fixed home</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">9</span>The Bedouins are famous for their <strong>"nomadic"</strong> lifestyle = ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>staying in one home permanently</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>farming in the desert</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>moving from place to place, not staying in one home</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>building permanent cities in the desert</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-7">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-7" onclick="checkSection(7)">✅ Check Answers</button>
+      <div class="result-banner" id="res-7"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-7" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 8 — Grammar: Present Perfect (Unit 12)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-8">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌍</div>
+        <div>
+          <div class="card-title">Section 8 – Grammar: Present Perfect</div>
+          <div class="card-meta">Unit 12 • have/has + past participle • already / yet / just / ever • 8 Q</div>
+        </div>
+      </div><div class="divider"></div>
+      <div class="tip">
+        <h4>💡 Grammar Tip – Present Perfect</h4>
+        <strong>Form:</strong> <em>have/has + past participle</em><br>
+        <strong>Use for:</strong> life experiences (without saying when) → "I <em>have visited</em> the Grand Canyon."<br>
+        Actions from past continuing to now → "Egyptians <em>have depended</em> on the Nile for thousands of years."<br>
+        Recent actions → "I <em>have just finished</em> my homework."<br>
+        <strong>Keywords:</strong> <em>already, yet, just, ever, never, for, since, this year</em>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">1</span>I ___ my homework already.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>finish</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>finished</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>have finished</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>finishes</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">2</span>She ___ the Grand Egyptian Museum twice this year.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>visit</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>visited</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>has visited</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>visits</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">3</span>They ___ in Alexandria for ten years.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>live</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>lived</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>have lived</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>are living</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">4</span>My father has ___ a new car this week.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>buys</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>bought</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>buy</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>buying</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">5</span>I ___ never ___ the Pyramids at night.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>have / seen</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>has / saw</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>had / seen</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>have / see</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">6</span>Find the mistake: "She has already wrote three stories."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>She has already written three stories.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>She already wrote three stories.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>She has already write three stories.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>She have already written three stories.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">7</span>Find the mistake: "We has just clean the classroom."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>We has just cleaned the classroom.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>We have just cleaned the classroom.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>We just have cleaned the classroom.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>We had just clean the classroom.</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">8</span>Which sentence uses Present Perfect CORRECTLY?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Egyptians has depend on the Nile for years.</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Divers have see many kinds of fish in the ocean.</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Scientists have discovered countless new species.</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>I not have watched the documentary yet.</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-8">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-8" onclick="checkSection(8)">✅ Check Answers</button>
+      <div class="result-banner" id="res-8"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-8" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 9 — Reading: True or False (School Rules + Games)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-9">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📰</div>
+        <div>
+          <div class="card-title">Section 9 – Reading: True or False</div>
+          <div class="card-meta">Units 7, 8 &amp; 11 • School Rules + Games + Desert Life • 9 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="passage">
+        <div class="passage-title">📜 Passage A — School Rules (Unit 7)</div>
+        Every school has rules that help create a safe and respectful learning environment. Students must follow the <strong>dress code</strong>, classroom rules, behavior rules, and library rules. The dress code requires students to wear the school uniform every day. <strong>Jeans and sneakers are not allowed.</strong> Students must respect teachers, avoid running in the <strong>hallways</strong>, and keep the school clean. <strong>Cell phones are not allowed in class.</strong> Eating or drinking inside classrooms is <strong>forbidden</strong>. Students should arrive on time and must listen carefully. <strong>Talking while the teacher is speaking is not allowed.</strong> Students should raise their hands before speaking.
+      </div>
+
+      <div class="tf-row" data-answer="T">
+        <div class="tf-text"><span class="q-num">1</span>Students must wear their school uniform every day.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="F">
+        <div class="tf-text"><span class="q-num">2</span>Jeans and sneakers are allowed as part of the school uniform.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="F">
+        <div class="tf-text"><span class="q-num">3</span>Students may talk freely while the teacher is explaining.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="T">
+        <div class="tf-text"><span class="q-num">4</span>Eating or drinking inside classrooms is not allowed.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+
+      <div class="passage" style="margin-top:18px">
+        <div class="passage-title">🎮 Passage B — Can Games Make You Smarter? (Unit 8)</div>
+        Many people think video games are just for fun, but <strong>scientists believe games can make you smarter!</strong> Research shows that certain games can improve <strong>concentration</strong> and help players solve problems faster. Brain training games focus on memory skills, math, and language learning. This <strong>mental</strong> exercise helps you think more clearly in real life. However, <strong>not all games are educational</strong>. Action games can develop quick thinking, but players need to choose games carefully. The best learning games <strong>combine</strong> fun with education. Games can also help <strong>shy</strong> students participate more actively in lessons.
+      </div>
+
+      <div class="tf-row" data-answer="T">
+        <div class="tf-text"><span class="q-num">5</span>Scientists believe games can improve concentration and help solve problems faster.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="F">
+        <div class="tf-text"><span class="q-num">6</span>All video games are educational and good for learning.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="T">
+        <div class="tf-text"><span class="q-num">7</span>The best learning games combine fun with education.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="T">
+        <div class="tf-text"><span class="q-num">8</span>The Bedouins travel across large areas searching for water and grazing land. (Unit 11)</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="F">
+        <div class="tf-text"><span class="q-num">9</span>Modern desert people have no technology or solar energy to help them. (Unit 11)</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-9">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-9" onclick="checkSection(9)">✅ Check Answers</button>
+      <div class="result-banner" id="res-9"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-9" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 10 — Reading: Unit 12 Earth Facts + T/F
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-10">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌎</div>
+        <div>
+          <div class="card-title">Section 10 – Reading: Our Incredible Earth</div>
+          <div class="card-meta">Unit 12 • Earth Facts • Choose + True/False • 9 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="passage">
+        <div class="passage-title">🌍 Passage — "Earth Facts" (Unit 12)</div>
+        Our planet Earth is full of wonders, and some of them are truly <strong>incredible</strong>! Earth is around <strong>4.5 billion years old</strong>. The <strong>Sahara Desert</strong> is so huge that astronauts can see it from space! The <strong>Amazon rainforest</strong> is called the "lungs of the Earth" because it produces a huge amount of the oxygen we breathe every day. When it comes to mountains, <strong>Mount Everest</strong> holds the record as the highest on Earth. Earth's <strong>gravity</strong> is strong enough to hold its atmosphere in place. This atmosphere protects us from harmful <strong>radiation</strong>. Humans have explored only about <strong>5%</strong> of the oceans — the rest remains a deep, mysterious world.
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">1</span>The Earth is about ___ years old.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>45 million</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>4.5 billion</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>500 million</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>5.5 billion</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">2</span>The Amazon rainforest is called "the lungs of the Earth" because ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>it is full of animals</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>it produces a lot of oxygen</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>it is always green</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>it is the largest desert</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">3</span>Humans have explored only about ___ of the oceans.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>50%</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>15%</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>5%</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>25%</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">4</span>Mount Everest is known as ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>the driest desert on Earth</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>the deepest part of the ocean</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>the highest mountain on Earth</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>the warmest place in the world</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">5</span>What does <strong>"incredible"</strong> mean? (Unit 12)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>extremely surprising or amazing</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>very old and boring</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>not real or imaginary</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>quiet and peaceful</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">6</span><strong>"Radiation"</strong> from the sun = ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>natural force that pulls objects downwards</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>energy that travels in waves or tiny particles</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>the view of the land around us</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>a place with many trees and heavy rain</div>
+        </div>
+      </div>
+
+      <div class="tf-row" data-answer="F">
+        <div class="tf-text"><span class="q-num">7</span>The Sahara Desert is too small to be seen from space.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="T">
+        <div class="tf-text"><span class="q-num">8</span>The Amazon rainforest produces oxygen that people breathe every day.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+      <div class="tf-row" data-answer="F">
+        <div class="tf-text"><span class="q-num">9</span>Earth's gravity does NOT hold its atmosphere in place.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="pickTF(this,'T')">✔ True</button>
+          <button class="tf-btn" onclick="pickTF(this,'F')">✘ False</button>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-10">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-10" onclick="checkSection(10)">✅ Check Answers</button>
+      <div class="result-banner" id="res-10"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-10" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 11 — Story: The Jungle Book (All Chapters)
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-11">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🐯</div>
+        <div>
+          <div class="card-title">Section 11 – Story: The Jungle Book</div>
+          <div class="card-meta">Units 7–10 • Chapters 1, 2, 3 &amp; 4: Mowgli's complete journey • 9 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="passage">
+        <div class="passage-title">📖 Story Summary — The Jungle Book by Rudyard Kipling</div>
+        <strong>Ch.1 (U7):</strong> A baby boy named <strong>Mowgli</strong> ("little frog") wandered into the jungle. Father Wolf and Mother Wolf found him. Shere Khan the tiger wanted the child. Baloo and Bagheera <strong>supported</strong> Mother Wolf. Bagheera offered a freshly killed <strong>ox</strong> so the wolf pack would accept the boy. Mowgli grew up learning jungle laws. &nbsp;
+        <strong>Ch.2 (U8):</strong> Mowgli joined the wolf pack and trained with Baloo. &nbsp;
+        <strong>Ch.3 (U9):</strong> Shere Khan whispered lies and wolves doubted Mowgli. Bagheera warned him: learn the secret of <strong>fire</strong>! Mowgli stole burning coals. At the wolf council, he showed the fire and drove Shere Khan back. Though he <strong>won</strong>, he felt sad — the jungle no longer truly accepted him. &nbsp;
+        <strong>Ch.4 (U10):</strong> Mowgli used his <strong>cunning</strong> to trap Shere Khan at a narrow pass using a herd of cattle. Shere Khan was <strong>defeated</strong>. But Mowgli felt between two worlds and decided to leave the wolf pack.
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">1</span>Who found the baby boy in the jungle?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Shere Khan and Baloo</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Father Wolf and Mother Wolf</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Bagheera and Baloo</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>The villagers</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">2</span>What did Bagheera offer so the wolf pack would accept Mowgli?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>A bag of gold</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>A dead tiger</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>A freshly killed ox</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>A young deer</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">3</span>What does <strong>"wandered"</strong> mean?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>ran quickly in fear</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>hid from danger</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>attacked a village</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>moved in a relaxed, directionless way</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">4</span>Why did Bagheera tell Mowgli to learn "the secret of fire"?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Fire is the one power that jungle animals fear</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>He wanted Mowgli to cook his food properly</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Mowgli was cold in the jungle at night</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>It was a wolf pack tradition</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">5</span>What does <strong>"cunning"</strong> mean?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>strong and powerful</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>clever in a tricky or sneaky way</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>kind and generous</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>brave and fearless</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">6</span>How did Mowgli defeat Shere Khan in Chapter 4?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>He fought Shere Khan directly with an axe</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>He asked villagers to shoot the tiger</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>He used fire to scare the tiger forever</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>He trapped Shere Khan at a narrow pass with a herd of cattle</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">7</span>What does <strong>"loyalty"</strong> mean?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>hatred and jealousy</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>bravery in battle</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>being faithful and supportive to someone</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>a desire to leave</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">8</span>What is the main theme of The Jungle Book?</div>
+        <div class="options one-col">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Identity, loyalty, and finding where you truly belong</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Animals are more trustworthy than humans</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>The importance of winning every fight</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Why people should never enter the jungle</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">9</span>Mowgli's name means ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>"brave wolf"</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>"little frog"</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>"lost child"</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>"jungle king"</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-11">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-11" onclick="checkSection(11)">✅ Check Answers</button>
+      <div class="result-banner" id="res-11"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-11" onclick="goTo(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 12 — GRAND FINALE: Mixed Practice
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-12">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⭐</div>
+        <div>
+          <div class="card-title">Section 12 – Grand Finale: Mixed Practice</div>
+          <div class="card-meta">Units 7–12 • All grammar + vocab + reading • 10 Q</div>
+        </div>
+      </div><div class="divider"></div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">1</span>"___ your timetable every morning." Which is correct?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Checks</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Checking</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>Check</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Checked</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">2</span>Games are useful, ___ they can be distracting if used too much.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>because</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>since</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>therefore</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>but</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">3</span>By the time they reached the station, the train ___.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>had already left</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>left</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>has left</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>leaves</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">4</span>While Omar ___ the plants, his brother was cleaning his room.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>watered</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>was watering</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>water</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>is watering</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">5</span>Scientists ___ countless new species in the ocean. (discover)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>discovered</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>were discovering</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>have discovered</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>had discovered</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">6</span>"Students love using tablets. ___, teachers need training to use them."</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>While</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>However</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>But</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>Since</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="a">
+        <div class="q-text"><span class="q-num">7</span>He failed the exam ___ he hadn't studied at all.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>because</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>so</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>however</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>while</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="d">
+        <div class="q-text"><span class="q-num">8</span>Farmers use ___ systems to bring water to crops during dry periods.</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>transportation</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>decoration</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>purification</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>irrigation</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="c">
+        <div class="q-text"><span class="q-num">9</span>In Cinderella (Unit 10), what helped the prince find Cinderella?</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>Her beautiful dress</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>Her stepmother told him</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>One glass slipper she left behind</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>The kind fairy guided him</div>
+        </div>
+      </div>
+
+      <div class="q-block" data-answer="b">
+        <div class="q-text"><span class="q-num">10</span>Reading books helps with ___ growth. (related to the mind)</div>
+        <div class="options">
+          <div class="opt" data-opt="a"><span class="opt-letter">A</span>physical</div>
+          <div class="opt" data-opt="b"><span class="opt-letter">B</span>mental</div>
+          <div class="opt" data-opt="c"><span class="opt-letter">C</span>forbidden</div>
+          <div class="opt" data-opt="d"><span class="opt-letter">D</span>nomadic</div>
+        </div>
+      </div>
+
+      <div class="req-note" id="req-12">⚠️ Please answer all questions first!</div>
+      <button class="check-btn" id="chk-12" onclick="checkSection(12)">✅ Check Answers</button>
+      <div class="result-banner" id="res-12"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-12" onclick="showFinal()" disabled>🏁 See Final Score</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FINAL SCREEN
+  ══════════════════════════════════════════ -->
+  <div class="screen" id="screen-final">
+    <div id="screen-final-inner">
+      <div class="final-icon">🎉</div>
+      <div class="final-title">Revision Complete!</div>
+      <div class="final-box">
+        <div class="final-big" id="f-score">0</div>
+        <div class="final-of">out of <span id="f-total">104</span></div>
+        <div class="final-pct" id="f-pct">0%</div>
+        <div class="final-grade" id="f-grade">Well done!</div>
+        <div class="final-stars" id="f-stars">⭐⭐⭐</div>
+      </div>
+      <div class="breakdown" id="f-breakdown"></div>
+      <div class="final-btns">
+        <button class="final-btn btn-celebrate" onclick="doConfetti()">🎊 Celebrate!</button>
+        <button class="final-btn btn-retry" onclick="location.reload()">🔄 Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://alhusseinyb.github.io/academy/index.html" target="_blank" class="fl fl-ac">🎓 Al-Husseiny Academy</a>
+      <a href="https://www.facebook.com/share/1GibuBdQaG/" target="_blank" class="fl fl-fb">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook
+      </a>
+      <a href="https://wa.me/201003124783" target="_blank" class="fl fl-wa">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 11.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z"/></svg>WhatsApp
+      </a>
+    </div>
+    <div class="footer-msg">🎁 <strong>A gift from Al-Husseiny Academy</strong> — share with every student!<br>English Prep 2 – Term 2 – Final Revision 2025–2026 • Units 7–12 • 104 Questions</div>
+  </footer>
+
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════════════════
+//  STATE & CONFIG
+// ═══════════════════════════════════════════
+const SECTIONS = 12;
+const SECTION_POSSIBLE = {1:8,2:9,3:9,4:8,5:8,6:8,7:9,8:8,9:9,10:9,11:9,12:10};
+// Total = 104 questions
+const SECTION_NAMES = {
+  1:'School Vocab',2:'Imperatives',3:'Jobs Vocab',4:'Contrast Conn.',
+  5:'Cause & Effect',6:'Past Perfect',7:'Past Sim/Cont.',8:'Pres. Perfect',
+  9:'T/F Reading',10:'Earth Facts',11:'Jungle Book',12:'Mixed Practice'
+};
+const TOTAL = Object.values(SECTION_POSSIBLE).reduce((a,b)=>a+b,0);
+
+const scores = {};
+let currentScreen = 'welcome';
+let currentIdx = 0; // 0=welcome, 1-12=sections, 13=final
+const screenOrder = ['welcome',...Array.from({length:SECTIONS},(_,i)=>String(i+1)),'final'];
+
+// ═══════════════════════════════════════════
+//  BUILD NAV DOTS
+// ═══════════════════════════════════════════
+(function buildNav(){
+  const nav = document.getElementById('sec-nav');
+  for(let i=1;i<=SECTIONS;i++){
+    const d = document.createElement('div');
+    d.className='sec-nav-item';
+    d.id='dot-'+i;
+    d.title='Section '+i+': '+SECTION_NAMES[i];
+    d.onclick=()=>{ if(scores[i]!==undefined || i===currentIdx) jumpTo(i); };
+    nav.appendChild(d);
+  }
+})();
+
+function updateNav(){
+  for(let i=1;i<=SECTIONS;i++){
+    const d=document.getElementById('dot-'+i);
+    if(!d) continue;
+    d.className='sec-nav-item'+(scores[i]!==undefined?' done':'')+(currentIdx===i?' active':'');
+  }
+}
+
+// ═══════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════
+function startQuiz(){
+  navigateTo(1);
+}
+
+function goTo(dir){
+  const next = currentIdx + dir;
+  if(next>=1 && next<=SECTIONS) navigateTo(next);
+  else if(next===0) navigateTo('welcome');
+  else if(next>SECTIONS) showFinal();
+}
+
+function jumpTo(n){
+  navigateTo(n);
+}
+
+function navigateTo(target, back=false){
+  // hide current
+  const cur = document.querySelector('.screen.visible');
+  if(cur){ cur.classList.remove('visible'); }
+
+  // show next
+  let nextEl;
+  if(target==='welcome'){ nextEl=document.getElementById('screen-welcome'); currentIdx=0; }
+  else if(target==='final'){ nextEl=document.getElementById('screen-final'); currentIdx=SECTIONS+1; }
+  else{ nextEl=document.getElementById('screen-'+target); currentIdx=Number(target); }
+
+  nextEl.classList.remove('slide-back');
+  if(back) nextEl.classList.add('slide-back');
+  nextEl.classList.add('visible');
+  nextEl.scrollIntoView? window.scrollTo(0,0) : null;
+
+  updateNav();
+  updateTopBar();
+}
+
+// ═══════════════════════════════════════════
+//  OPTION CLICKS
+// ═══════════════════════════════════════════
+document.querySelectorAll('.opt').forEach(opt=>{
+  opt.addEventListener('click',function(){
+    const qb = this.closest('.q-block');
+    if(!qb || qb.classList.contains('locked')) return;
+    qb.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+// ═══════════════════════════════════════════
+//  TRUE/FALSE CLICKS
+// ═══════════════════════════════════════════
+function pickTF(btn, val){
+  const row = btn.closest('.tf-row');
+  if(!row || row.classList.contains('locked')) return;
+  row.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  btn.dataset.chosen = val;
+}
+
+// ═══════════════════════════════════════════
+//  CHECK SECTION
+// ═══════════════════════════════════════════
+function checkSection(n){
+  const sec = document.getElementById('screen-'+n);
+
+  // gather all question elements (MCQ + TF)
+  const mcqs = sec.querySelectorAll('.q-block');
+  const tfrows = sec.querySelectorAll('.tf-row');
+
+  // check all answered
+  let allDone = true;
+  mcqs.forEach(q=>{ if(!q.querySelector('.opt.selected')) allDone=false; });
+  tfrows.forEach(r=>{ if(!r.querySelector('.tf-btn.selected')) allDone=false; });
+
+  if(!allDone){
+    document.getElementById('req-'+n).style.display='block';
+    // flash unanswered
+    mcqs.forEach(q=>{
+      if(!q.querySelector('.opt.selected')){
+        q.style.outline='2px solid #dc2626';
+        setTimeout(()=>q.style.outline='',2000);
+      }
+    });
+    tfrows.forEach(r=>{
+      if(!r.querySelector('.tf-btn.selected')){
+        r.style.outline='2px solid #dc2626';
+        setTimeout(()=>r.style.outline='',2000);
+      }
+    });
+    return;
+  }
+  document.getElementById('req-'+n).style.display='none';
+
+  let score = 0;
+
+  // Score MCQ
+  mcqs.forEach(q=>{
+    q.classList.add('locked');
+    const cor = q.dataset.answer;
+    const sel = q.querySelector('.opt.selected');
+    const sv = sel ? sel.dataset.opt : null;
+    q.querySelectorAll('.opt').forEach(o=>{
+      o.classList.add('locked');
+      if(o.dataset.opt===cor){
+        o.classList.add(sv===cor ? 'correct' : 'show-correct');
+      }
+      if(o.classList.contains('selected') && o.dataset.opt!==cor){
+        o.classList.add('wrong');
+      }
+    });
+    if(sv===cor) score++;
+  });
+
+  // Score TF
+  tfrows.forEach(r=>{
+    r.classList.add('locked');
+    const cor = r.dataset.answer;
+    const selBtn = r.querySelector('.tf-btn.selected');
+    const sv = selBtn ? selBtn.dataset.chosen : null;
+    r.querySelectorAll('.tf-btn').forEach(b=>{
+      b.classList.add('locked');
+      const bval = b.textContent.trim().startsWith('✔') ? 'T' : 'F';
+      if(bval===cor) b.classList.add(sv===cor ? 'correct' : 'show-correct');
+      if(b.classList.contains('selected') && bval!==cor) b.classList.add('wrong');
+    });
+    if(sv===cor) score++;
+  });
+
+  // Save & display
+  scores[n] = score;
+  const poss = SECTION_POSSIBLE[n];
+  const pct = score/poss;
+  const em = pct===1?'🏆 Perfect!':pct>=.89?'🌟 Excellent!':pct>=.78?'👍 Great!':pct>=.56?'💪 Good try!':'📚 Keep revising!';
+  const col = pct>=.78?'#16a34a':pct>=.56?'#d97706':'#dc2626';
+
+  const rb = document.getElementById('res-'+n);
+  rb.innerHTML=`<div class="result-score" style="color:${col}">${score} / ${poss}</div><div class="result-label">${em}</div><div class="result-stars">${pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':'⭐'}</div>`;
+  rb.classList.add('show');
+
+  // Lock check btn, enable next
+  const btn = document.getElementById('chk-'+n);
+  btn.textContent='✅ Checked!';
+  btn.classList.add('checked');
+  btn.disabled=true;
+
+  const nxt = document.getElementById('next-'+n);
+  if(nxt) nxt.disabled=false;
+
+  updateNav();
+  updateTopBar();
+}
+
+// ═══════════════════════════════════════════
+//  TOP BAR
+// ═══════════════════════════════════════════
+function updateTopBar(){
+  const tot = Object.values(scores).reduce((a,b)=>a+b,0);
+  const done = Object.keys(scores).length;
+  document.getElementById('live-score').textContent = tot;
+  document.getElementById('live-total').textContent = TOTAL;
+  document.getElementById('prog-fill').style.width = (done/SECTIONS*100)+'%';
+}
+
+// ═══════════════════════════════════════════
+//  FINAL SCREEN
+// ═══════════════════════════════════════════
+function showFinal(){
+  const tot = Object.values(scores).reduce((a,b)=>a+b,0);
+  const pct = Math.round(tot/TOTAL*100);
+  const grade = pct>=95?'Outstanding Champion! 🏆':pct>=85?'Excellent Star! 🌟':pct>=75?'Very Good! 👍':pct>=65?'Good Pass ✔':pct>=50?'Almost There 💪':'Keep Revising 📚';
+  const stars = pct>=90?'🌟🌟🌟🌟🌟':pct>=75?'⭐⭐⭐⭐':pct>=60?'⭐⭐⭐':pct>=40?'⭐⭐':'⭐';
+
+  document.getElementById('f-score').textContent = tot;
+  document.getElementById('f-total').textContent = TOTAL;
+  document.getElementById('f-pct').textContent = pct+'%';
+  document.getElementById('f-grade').textContent = grade;
+  document.getElementById('f-stars').textContent = stars;
+
+  let html='';
+  for(let i=1;i<=SECTIONS;i++){
+    const s=scores[i]??'—', p=SECTION_POSSIBLE[i];
+    const ratio = (scores[i]??0)/p;
+    const cls = ratio>=.75?'good':ratio>=.5?'mid':'low';
+    html+=`<div class="bk ${cls}"><span>${s}/${p}</span>${SECTION_NAMES[i]}</div>`;
+  }
+  document.getElementById('f-breakdown').innerHTML=html;
+
+  navigateTo('final');
+  if(pct>=70) doConfetti();
+}
+
+// ═══════════════════════════════════════════
+//  CONFETTI
+// ═══════════════════════════════════════════
+function doConfetti(){
+  const cv=document.getElementById('cnv');
+  cv.style.display='block';
+  const ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  const cols=['#1a1d2e','#fbbf24','#16a34a','#3b82f6','#f97316','#8b5cf6','#06b6d4'];
+  const ps=Array.from({length:180},()=>({
+    x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.5,
+    w:7+Math.random()*9, h:4+Math.random()*6,
+    c:cols[Math.floor(Math.random()*cols.length)],
+    s:1.8+Math.random()*3.5, r:Math.random()*360, rs:(Math.random()-.5)*6
+  }));
+  let fr=0;
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.globalAlpha=.85;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      p.y+=p.s; p.x+=Math.sin(fr/30+p.r)*0.5; p.r+=p.rs;
+      if(p.y>cv.height+20) p.y=-20;
+    });
+    if(++fr<350) requestAnimationFrame(draw);
+    else{ ctx.clearRect(0,0,cv.width,cv.height); cv.style.display='none'; }
+  })();
+}
+
+// INIT
+updateTopBar();
+</script>
+</body>
+</html>
