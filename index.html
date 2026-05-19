@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المراجعات النهائية | أكاديمية مستر الحسيني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 🎨 الألوان والهوية البصرية */
+        :root { 
+            --primary: #1a252f; 
+            --secondary: #18bc9c; 
+            --accent: #f39c12; 
+            --bg: #f4f7f6; 
+            --text: #2c3e50; 
+        }
+        
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 0; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* 👑 الهيدر (رأس الصفحة) */
+        header { 
+            background: linear-gradient(135deg, var(--primary), #2c3e50); 
+            color: white; 
+            padding: 30px 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        }
+        .logo-title { font-size: 2.2em; font-weight: 900; margin: 0; color: white; }
+        .logo-subtitle { font-size: 1.1em; color: var(--secondary); margin-top: 10px; font-weight: bold; }
+
+        /* 📦 الحاوية الرئيسية */
+        .container { 
+            max-width: 900px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+            flex: 1; 
+            width: 100%; 
+            box-sizing: border-box; 
+        }
+
+        .alert-box {
+            background: #fffde7;
+            border-right: 5px solid var(--accent);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            color: #d35400;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        /* 📚 تصميم قسم المرحلة الدراسية */
+        .grade-section { 
+            margin-bottom: 40px; 
+        }
+        .grade-title { 
+            font-size: 1.5em; 
+            color: var(--primary); 
+            border-bottom: 3px solid var(--secondary); 
+            padding-bottom: 10px; 
+            margin-bottom: 20px; 
+            display: inline-block;
+        }
+
+        /* 🗂️ شبكة الكروت */
+        .cards-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+        }
+
+        .revision-card { 
+            background: white; 
+            border-radius: 12px; 
+            padding: 25px; 
+            text-align: center; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            border: 1px solid #eee; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .revision-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            border-color: var(--secondary); 
+        }
+        .card-icon { font-size: 40px; margin-bottom: 15px; }
+        .card-title { font-size: 1.3em; font-weight: 900; color: var(--primary); margin: 0 0 10px 0; }
+        .card-desc { font-size: 14px; color: #7f8c8d; margin-bottom: 20px; line-height: 1.6; }
+        
+        .btn { 
+            display: block; 
+            width: 100%; 
+            padding: 12px 0; 
+            border-radius: 8px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 16px; 
+            transition: 0.3s; 
+            box-sizing: border-box;
+        }
+        .btn-primary { background: var(--secondary); color: white; border: 2px solid var(--secondary); }
+        .btn-primary:hover { background: #128f76; border-color: #128f76; }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* 📱 قسم التواصل والروابط الخارجية */
+        .contact-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            margin-top: 20px;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-whatsapp { background: #25D366; color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .btn-whatsapp:hover { background: #128c7e; transform: scale(1.05); }
+
+        /* 🦶 الفوتر */
+        footer { 
+            text-align: center; 
+            padding: 25px; 
+            color: #95a5a6; 
+            font-size: 14px; 
+            background: white; 
+            margin-top: auto; 
+            border-top: 1px solid #eee; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-title">👑 أكاديمية مستر الحسيني يحيى</h1>
+        <div class="logo-subtitle">بوابة المراجعات النهائية لغة إنجليزية - 2026</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="alert-box">
+            💡 أبنائنا الطلاب: تم تخصيص هذه الصفحة السريعة لضمان وصولكم لملفات ليلة الامتحان بسهولة تامة وبدون الحاجة لتسجيل الدخول. نتمنى لكم التوفيق!
+        </div>
+
+        <div class="grade-section">
+            <h2 class="grade-title">الصف الثاني الإعدادي (Prep 2)</h2>
+            <div class="cards-grid">
+                
+                <div class="revision-card">
+                    <div>
+                        <div class="card-icon">📑</div>
+                        <h3 class="card-title">المراجعة النهائية الشاملة</h3>
+                        <p class="card-desc">مراجعة تفاعلية شاملة على كلمات وقواعد المنهج وتدريبات مكثفة ليلة الامتحان.</p>
+                    </div>
+                    <a href="prep2-exams.html" class="btn btn-primary">دخول المراجعة 🚀</a>
+                </div>
+
+                <div class="revision-card">
+                    <div>
+                        <div class="card-icon">📝</div>
+                        <h3 class="card-title">الاختبارات المطابقة للمواصفات</h3>
+                        <p class="card-desc">5 نماذج امتحانات متوقعة مطابقة لمواصفات الورقة الامتحانية مع نظام التصحيح الذاتي.</p>
+                    </div>
+                    <a href="prep2-final.html" class="btn btn-outline">ابدأ الاختبارات الآن ⏱️</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3 style="color: var(--primary); margin-top: 0;">هل تحتاج إلى مساعدة أو استفسار؟</h3>
+            <p style="color: #7f8c8d; font-size: 14px;">نحن هنا دائماً لدعمك. منصة الأكاديمية الرسمية تخضع لتحديثات ضخمة حالياً لتقديم تجربة تعليمية عالمية قريباً جداً.</p>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/201000000000" target="_blank" class="btn-whatsapp">
+                    <span>📱 تواصل معنا عبر واتساب</span>
+                </a>
+                
+                <a href="#" class="btn btn-outline" style="width: auto; padding: 12px 25px; display: inline-flex; align-items: center; justify-content: center;">
+                    🌐 الموقع الرسمي للأكاديمية
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة لأكاديمية مستر الحسيني يحيى © 2026<br>
+        <span style="font-size: 12px; color: #bdc3c7; display: block; margin-top: 5px;">Powered by Advanced EdTech Solutions</span>
+    </footer>
+
+</body>
+</html>
